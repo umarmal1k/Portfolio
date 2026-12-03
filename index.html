@@ -1,785 +1,1571 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Umar Malik | Computer Science &amp; Software Engineering</title>
-  <meta
-    name="description"
-    content="Portfolio of Umar Malik — Second-year Honors Computer Science student at Toronto Metropolitan University building full-stack web apps, accessible interfaces, and data-driven software systems."
-  />
+  <title>Umar Malik | Developer Portfolio</title>
+  <meta name="description" content="Developer portfolio for Umar Malik — Computer Science student at Toronto Metropolitan University exploring software engineering, full-stack web development, robotics, and cybersecurity." />
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: Space Grotesk (Swiss Geometric Sans), JetBrains Mono (Technical Labels), Rajdhani (Tactical Accents) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Rajdhani:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS CDN for responsive layout utilities -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-        },
-      },
+            sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            tactical: ['"Rajdhani"', '"Space Grotesk"', 'sans-serif'],
+          }
+        }
+      }
     };
   </script>
 
-  <!-- Design Tokens & Editorial Grid Texture -->
+  <!-- Theme Initialization Script (runs before paint to prevent flash) -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('umar_portfolio_theme');
+        if (savedTheme === 'bone' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
   <style>
-    :root {
-      --bg: #0D1117;
-      --surface: #161B22;
-      --border: #262C36;
-      --text: #F0F6FC;
-      --muted: #8B949E;
-      --accent: #10B981;
-      --accent-soft: rgba(16, 185, 129, 0.12);
-      --grid-line: rgba(139, 148, 158, 0.08);
+    /* ==========================================================================
+       DESIGN TOKENS & DUAL THEME SYSTEM
+       Tactical Dark Mode (default) & Dossier Bone Mode (light)
+       ========================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --bg: #0F1923;
+      --surface: #16222E;
+      --surface-elevated: #1C2B3A;
+      --ink: #ECE8E1;
+      --muted: #8B9BB4;
+      --accent: #FF4655;
+      --accent-soft: rgba(255, 70, 85, 0.12);
+      --border: rgba(236, 232, 225, 0.14);
+      --border-strong: rgba(236, 232, 225, 0.28);
+      --tick-color: rgba(236, 232, 225, 0.45);
+      --grid-line: rgba(236, 232, 225, 0.035);
+      --badge-ok: #2EE59D;
+      --badge-ok-bg: rgba(46, 229, 157, 0.12);
+      --badge-wip: #FF4655;
+      --badge-wip-bg: rgba(255, 70, 85, 0.14);
+      --modal-backdrop: rgba(8, 13, 19, 0.84);
+      --btn-primary-text: #ECE8E1;
+      --shadow-subtle: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
-    html.light {
-      --bg: #FAFAF9;
-      --surface: #FFFFFF;
-      --border: #E5E7EB;
-      --text: #111827;
-      --muted: #4B5563;
-      --accent: #059669;
-      --accent-soft: rgba(5, 150, 105, 0.10);
-      --grid-line: rgba(17, 24, 39, 0.05);
+    [data-theme="bone"] {
+      --bg: #ECE8E1;
+      --surface: #F7F5F0;
+      --surface-elevated: #FFFFFF;
+      --ink: #0F1923;
+      --muted: #52606D;
+      --accent: #FF4655;
+      --accent-soft: rgba(255, 70, 85, 0.10);
+      --border: rgba(15, 25, 35, 0.16);
+      --border-strong: rgba(15, 25, 35, 0.34);
+      --tick-color: rgba(15, 25, 35, 0.55);
+      --grid-line: rgba(15, 25, 35, 0.045);
+      --badge-ok: #0E7C5B;
+      --badge-ok-bg: rgba(14, 124, 91, 0.11);
+      --badge-wip: #D9303E;
+      --badge-wip-bg: rgba(255, 70, 85, 0.12);
+      --modal-backdrop: rgba(15, 25, 35, 0.68);
+      --btn-primary-text: #F7F5F0;
+      --shadow-subtle: 0 12px 30px rgba(15, 25, 35, 0.08);
+    }
+
+    /* ==========================================================================
+       BASE & SWISS EDITORIAL GRID BACKDROP
+       ========================================================================== */
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
     }
 
     body {
       background-color: var(--bg);
-      color: var(--text);
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .hero-grid {
-      background-size: 32px 32px;
+      color: var(--ink);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
       background-image:
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    ::selection {
+      background-color: var(--accent);
+      color: #ECE8E1;
+    }
+
+    /* Semantic Utility Bindings to CSS Variables */
+    .bg-base { background-color: var(--bg); }
+    .bg-surface { background-color: var(--surface); }
+    .bg-elevated { background-color: var(--surface-elevated); }
+    .text-ink { color: var(--ink); }
+    .text-muted { color: var(--muted); }
+    .text-accent { color: var(--accent); }
+    .border-hairline { border-color: var(--border); }
+    .border-strong { border-color: var(--border-strong); }
+
+    /* ==========================================================================
+       TACTICAL CORNER CROSSHAIR / BRACKET TICKS
+       ========================================================================== */
+    .tactical-frame {
+      position: relative;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .tactical-frame::before,
+    .tactical-frame::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      transition: border-color 0.25s ease;
+    }
+
+    /* Top-left corner bracket */
+    .tactical-frame::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid var(--accent);
+      border-left: 2px solid var(--accent);
+    }
+
+    /* Bottom-right corner bracket */
+    .tactical-frame::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid var(--tick-color);
+      border-right: 2px solid var(--tick-color);
+    }
+
+    /* Secondary corner ticks via inner span */
+    .corner-ticks-tr::before,
+    .corner-ticks-tr::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      pointer-events: none;
+    }
+    .corner-ticks-tr::before {
+      top: -1px;
+      right: -1px;
+      border-top: 2px solid var(--tick-color);
+      border-right: 2px solid var(--tick-color);
+    }
+    .corner-ticks-tr::after {
+      bottom: -1px;
+      left: -1px;
+      border-bottom: 2px solid var(--tick-color);
+      border-left: 2px solid var(--tick-color);
+    }
+
+    /* ==========================================================================
+       VALORANT DOUBLE-FRAME CTA BUTTONS
+       ========================================================================== */
+    .val-btn-wrap {
+      display: inline-block;
+      padding: 4px;
+      border: 1px solid var(--border-strong);
+      position: relative;
+      transition: border-color 0.2s ease;
+    }
+
+    .val-btn-wrap:hover {
+      border-color: var(--accent);
+    }
+
+    .val-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      overflow: hidden;
+      z-index: 1;
+      transition: color 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .val-btn-primary {
+      background-color: var(--accent);
+      color: var(--btn-primary-text);
+    }
+
+    .val-btn-primary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: var(--ink);
+      transform: translateX(-102%) skewX(-14deg);
+      transform-origin: left;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: -1;
+    }
+
+    .val-btn-primary:hover::before {
+      transform: translateX(0) skewX(0deg);
+    }
+
+    .val-btn-primary:hover {
+      color: var(--bg);
+    }
+
+    .val-btn-secondary {
+      background-color: transparent;
+      color: var(--ink);
+    }
+
+    .val-btn-secondary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: var(--accent);
+      transform: translateX(-102%) skewX(-14deg);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: -1;
+    }
+
+    .val-btn-secondary:hover::before {
+      transform: translateX(0) skewX(0deg);
+    }
+
+    .val-btn-secondary:hover {
+      color: #ECE8E1;
+    }
+
+    /* ==========================================================================
+       PROJECT SELECTOR & LOADOUT INTERACTION STATES
+       ========================================================================== */
+    .dossier-tab {
+      position: relative;
+      border: 1px solid var(--border);
+      background-color: transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .dossier-tab:hover {
+      background-color: var(--surface-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .dossier-tab.is-active {
+      background-color: var(--surface-elevated);
+      border-color: var(--accent);
+    }
+
+    .dossier-tab.is-active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background-color: var(--accent);
+    }
+
+    .ability-btn {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--muted);
+      transition: all 0.18s ease;
+    }
+
+    .ability-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .ability-btn.is-active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--ink);
+    }
+
+    .ability-btn.is-active .keycap {
+      background-color: var(--accent);
+      color: #ECE8E1;
+      border-color: var(--accent);
+    }
+
+    .keycap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.75rem;
+      height: 1.5rem;
+      padding: 0 0.35rem;
+      border: 1px solid var(--border-strong);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      transition: all 0.18s ease;
+    }
+
+    /* Status Badges */
+    .badge-wip {
+      color: var(--badge-wip);
+      background-color: var(--badge-wip-bg);
+      border: 1px solid var(--badge-wip);
+    }
+
+    .badge-ok {
+      color: var(--badge-ok);
+      background-color: var(--badge-ok-bg);
+      border: 1px solid var(--badge-ok);
+    }
+
+    /* Subtle Fade Animation for Pane Transitions */
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-reveal {
+      animation: panelReveal 0.24s ease-out forwards;
+    }
+
+    /* Architecture Modal Backdrop & SVG Theme Tokens */
+    .modal-backdrop {
+      background-color: var(--modal-backdrop);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Toast Notification */
+    #toast {
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    #toast.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
     }
   </style>
 </head>
 
-<body class="font-sans antialiased overflow-x-hidden selection:bg-emerald-500/25">
+<body class="antialiased selection:bg-[#FF4655] selection:text-[#ECE8E1]">
 
-  <!-- =================================================================== -->
-  <!-- HEADER & NAVIGATION                                                 -->
-  <!-- =================================================================== -->
-  <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md">
-    <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
-      <a href="#" class="flex items-center gap-2.5 font-mono text-sm font-semibold tracking-tight">
-        <span class="inline-block h-2.5 w-2.5 rounded-full bg-[var(--accent)]"></span>
-        <span>umar.malik</span>
+  <!-- ========================================================================
+       1. STICKY NAVIGATION BAR
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-base/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Plain Text Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-2 h-2 bg-[#FF4655] inline-block transition-transform duration-200 group-hover:rotate-45"></span>
+        <span class="font-tactical font-bold text-xl tracking-[0.14em] text-ink uppercase">UMAR MALIK</span>
       </a>
 
-      <nav aria-label="Primary" class="flex items-center gap-1 sm:gap-2">
-        <a href="#projects" class="rounded-lg px-2.5 py-2 text-xs sm:text-sm text-[var(--muted)] hover:text-[var(--text)] transition-colors">
-          Projects
-        </a>
-        <a href="#experience" class="rounded-lg px-2.5 py-2 text-xs sm:text-sm text-[var(--muted)] hover:text-[var(--text)] transition-colors">
-          Experience
-        </a>
-        <a href="#skills" class="rounded-lg px-2.5 py-2 text-xs sm:text-sm text-[var(--muted)] hover:text-[var(--text)] transition-colors">
-          Skills
-        </a>
-        <a href="#contact" class="rounded-lg px-2.5 py-2 text-xs sm:text-sm text-[var(--muted)] hover:text-[var(--text)] transition-colors">
-          Contact
-        </a>
+      <!-- Desktop Navigation Links + Theme Toggle -->
+      <div class="hidden md:flex items-center gap-8">
+        <nav aria-label="Primary Navigation" class="flex items-center gap-7">
+          <a href="#projects" class="font-mono text-xs uppercase tracking-[0.12em] text-muted hover:text-ink transition-colors py-2">Projects</a>
+          <a href="#loadout" class="font-mono text-xs uppercase tracking-[0.12em] text-muted hover:text-ink transition-colors py-2">Loadout</a>
+          <a href="#experience" class="font-mono text-xs uppercase tracking-[0.12em] text-muted hover:text-ink transition-colors py-2">Experience</a>
+          <a href="#contact" class="font-mono text-xs uppercase tracking-[0.12em] text-muted hover:text-ink transition-colors py-2">Contact</a>
+        </nav>
 
-        <!-- Subtle Dark / Light Mode Toggle -->
+        <div class="h-4 w-px bg-[var(--border)]" aria-hidden="true"></div>
+
+        <!-- Theme Toggle Button -->
         <button
-          id="theme-toggle"
+          id="themeToggleDesktop"
           type="button"
           aria-label="Toggle color theme"
-          class="ml-1 flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+          class="inline-flex items-center gap-2 px-3 py-1.5 border border-strong bg-surface hover:border-[#FF4655] transition-colors font-mono text-xs font-semibold tracking-[0.1em] uppercase text-ink cursor-pointer"
         >
-          <!-- Sun Icon (shown in dark mode) -->
-          <svg id="icon-sun" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <!-- Moon Icon (shown in light mode) -->
-          <svg id="icon-moon" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          <span class="w-2 h-2 rounded-none bg-[#FF4655]" aria-hidden="true"></span>
+          <span class="theme-label">DARK</span>
+        </button>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="flex md:hidden items-center gap-3">
+        <button
+          id="themeToggleMobile"
+          type="button"
+          aria-label="Toggle color theme"
+          class="inline-flex items-center gap-1.5 px-2.5 py-2 border border-strong bg-surface font-mono text-[11px] font-semibold tracking-[0.08em] uppercase text-ink"
+        >
+          <span class="w-1.5 h-1.5 bg-[#FF4655]" aria-hidden="true"></span>
+          <span class="theme-label">DARK</span>
+        </button>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          class="p-2.5 border border-hairline bg-surface text-ink hover:border-[#FF4655] transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="square" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="hidden md:hidden border-t border-hairline bg-surface">
+      <nav aria-label="Mobile Navigation" class="max-w-6xl mx-auto px-4 py-4 flex flex-col divide-y divide-[var(--border)]">
+        <a href="#projects" class="mobile-nav-link py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-ink hover:text-[#FF4655] flex items-center justify-between">
+          <span>Projects</span>
+          <span class="text-muted text-[10px]">01</span>
+        </a>
+        <a href="#loadout" class="mobile-nav-link py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-ink hover:text-[#FF4655] flex items-center justify-between">
+          <span>Loadout</span>
+          <span class="text-muted text-[10px]">02</span>
+        </a>
+        <a href="#experience" class="mobile-nav-link py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-ink hover:text-[#FF4655] flex items-center justify-between">
+          <span>Experience</span>
+          <span class="text-muted text-[10px]">03</span>
+        </a>
+        <a href="#contact" class="mobile-nav-link py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-ink hover:text-[#FF4655] flex items-center justify-between">
+          <span>Contact</span>
+          <span class="text-muted text-[10px]">04</span>
+        </a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- =================================================================== -->
-    <!-- HERO SECTION                                                        -->
-    <!-- =================================================================== -->
-    <section class="hero-grid border-b border-[var(--border)]">
-      <div class="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
-        <!-- Coordinate & Availability Strip -->
-        <div class="mb-6 flex flex-wrap items-center gap-3">
-          <span class="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text)]">
-            <span class="h-2 w-2 rounded-full bg-[var(--accent)]"></span>
-            Open to 2027 Co-op &amp; Internship Roles • Toronto / GTA
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-20 sm:space-y-24">
+
+    <!-- ======================================================================
+         2. UNCLUTTERED EDITORIAL HERO SECTION
+         ====================================================================== -->
+    <section aria-label="Introduction" class="tactical-frame corner-ticks-tr">
+      <!-- Top Editorial Content Block -->
+      <div class="p-6 sm:p-10 lg:p-14">
+        <!-- Eyebrow / Status Tag -->
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <span class="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-[0.14em] uppercase text-accent">
+            <span class="w-2 h-2 bg-[#FF4655] inline-block animate-pulse"></span>
+            TORONTO, ON // HONORS B.SC. COMPUTER SCIENCE — TMU
           </span>
-          <span class="font-mono text-xs text-[var(--muted)]">
-            43.6532° N, 79.3832° W
-          </span>
         </div>
 
-        <h1 class="text-3xl font-bold tracking-tight sm:text-5xl">
-          Umar Malik
-        </h1>
-        <p class="mt-2 font-mono text-base font-medium text-[var(--accent)] sm:text-lg">
-          Computer Science Student at Toronto Metropolitan University
-        </p>
+        <!-- Swiss-Editorial Headline & Subtitle -->
+        <div class="max-w-3xl">
+          <h1 class="font-sans font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-ink leading-[1.04]">
+            Umar Malik
+          </h1>
 
-        <p class="mt-5 max-w-2xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-          Second-year Honors CS student (3.5 GPA) in Toronto building full-stack web applications,
-          accessible interfaces, and data-driven software systems.
-        </p>
-
-        <!-- Primary Action & Direct Profile Links -->
-        <div class="mt-8 flex flex-wrap items-center gap-3">
-          <a
-            href="#projects"
-            class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90 transition-opacity"
-          >
-            <span>View Selected Work</span>
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 7h10v10"></path>
-              <path d="M7 17 17 7"></path>
-            </svg>
-          </a>
-
-          <a
-            href="https://github.com/umarmal1k"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--text)] hover:border-[var(--accent)] transition-colors"
-          >
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
-              <path d="M9 18c-4.51 2-5-2-7-2"></path>
-            </svg>
-            <span>GitHub</span>
-          </a>
-
-          <a
-            href="https://www.linkedin.com/in/umar-mal1k/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--text)] hover:border-[var(--accent)] transition-colors"
-          >
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-              <rect width="4" height="12" x="2" y="9"></rect>
-              <circle cx="4" cy="4" r="2"></circle>
-            </svg>
-            <span>LinkedIn</span>
-          </a>
-
-          <button
-            type="button"
-            data-copy-email
-            class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--text)] hover:border-[var(--accent)] transition-colors"
-          >
-            <svg class="h-4 w-4 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-            </svg>
-            <span class="copy-email-text">malik0umar168@gmail.com</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 01 / SELECTED PROJECTS                                              -->
-    <!-- =================================================================== -->
-    <section id="projects" class="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 scroll-mt-16">
-      <div class="mb-10">
-        <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">01 / Projects</p>
-        <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Selected Engineering Work</h2>
-        <p class="mt-2 text-sm text-[var(--muted)] sm:text-base">
-          Systems built across full-stack web development, spatial data simulation, and autonomous robotics.
-        </p>
-      </div>
-
-      <div class="space-y-6">
-        <!-- Project 1: MemoryKiosk -->
-        <article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
-          <div class="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <span class="inline-block rounded-lg bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--accent)]">
-                In Progress • Full-Stack &amp; Accessibility
-              </span>
-              <h3 class="mt-3 text-xl font-bold sm:text-2xl">MemoryKiosk</h3>
-            </div>
-
-            <button
-              type="button"
-              data-arch="memorykiosk"
-              class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-2 text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
-            >
-              <svg class="h-4 w-4 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                <path d="M8 21h8M12 17v4"></path>
-              </svg>
-              <span>Inspect Architecture</span>
-            </button>
-          </div>
-
-          <p class="mt-3 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-            Full-stack memory care platform displaying interactive family trees, timelines, daily schedules,
-            weather, and orientation cues for individuals with memory loss.
+          <p class="mt-5 text-base sm:text-lg lg:text-xl text-muted leading-relaxed max-w-2xl">
+            Computer Science student at Toronto Metropolitan University exploring full-stack engineering, data pipelines, robotics, and cybersecurity.
           </p>
+        </div>
 
-          <ul class="mt-5 space-y-2 text-sm text-[var(--text)]/90">
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"></span>
-              <span>Designed a relational PostgreSQL schema with Prisma ORM to model family tree connections and timeline memories.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"></span>
-              <span>Configured an AWS S3 cloud storage pipeline and Web Audio API integration for family photo uploads and voice note playback.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"></span>
-              <span>Built a password-protected caregiver admin dashboard with Role-Based Access Control (RBAC) for remote schedule and media management.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"></span>
-              <span>Engineered WCAG AAA accessibility compliance using high-contrast themes, 60px+ touch targets, and a custom idle-timer hook for an auto-advancing slideshow.</span>
-            </li>
-          </ul>
-
-          <div class="mt-6 flex flex-wrap gap-2 border-t border-[var(--border)] pt-5">
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">React</span>
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">Next.js</span>
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">TypeScript</span>
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">PostgreSQL</span>
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">Prisma ORM</span>
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">AWS S3</span>
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">Tailwind CSS</span>
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">Web Audio API</span>
-          </div>
-        </article>
-
-        <!-- Project 2: Telecom Billing & Spatial Map Visualizer -->
-        <article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
-          <div class="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <span class="inline-block rounded-lg bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--accent)]">
-                Python &amp; Algorithms
-              </span>
-              <h3 class="mt-3 text-xl font-bold sm:text-2xl">Telecom Billing &amp; Spatial Map Visualizer</h3>
-            </div>
-
-            <button
-              type="button"
-              data-arch="telecom"
-              class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-2 text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
-            >
-              <svg class="h-4 w-4 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                <path d="M8 21h8M12 17v4"></path>
+        <!-- Valorant Framed CTA Buttons + Subtle External Links -->
+        <div class="mt-9 flex flex-wrap items-center gap-4 sm:gap-5">
+          <div class="val-btn-wrap">
+            <a href="#projects" class="val-btn val-btn-primary">
+              <span>View Projects</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="square" d="M5 12h14m-6-6 6 6-6 6" />
               </svg>
-              <span>Inspect Architecture</span>
-            </button>
-          </div>
-
-          <p class="mt-3 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-            Object-oriented Python simulation framework and spatial visualizer modeling cellular call activity
-            and routing across Toronto map coordinates.
-          </p>
-
-          <ul class="mt-5 space-y-2 text-sm text-[var(--text)]/90">
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"></span>
-              <span>Architected an OOP simulation framework using abstract class inheritance structures to model cellular call events and spatial routing.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"></span>
-              <span>Implemented custom filter algorithms to query JSON event logs by location coordinates, call duration, and customer ID.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"></span>
-              <span>Built a Pytest unit test suite to verify core billing logic and rendered live call activity across a Toronto coordinate map in Pygame.</span>
-            </li>
-          </ul>
-
-          <div class="mt-6 flex flex-wrap gap-2 border-t border-[var(--border)] pt-5">
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">Python</span>
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">Pygame</span>
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">OOP</span>
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">JSON</span>
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">Pytest</span>
-          </div>
-        </article>
-
-        <!-- Project 3: Autonomous Robot Control Software — FRC Team 6070 -->
-        <article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
-          <div class="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <span class="inline-block rounded-lg bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--accent)]">
-                Robotics &amp; Embedded Systems
-              </span>
-              <h3 class="mt-3 text-xl font-bold sm:text-2xl">Autonomous Robot Control Software — FRC Team 6070</h3>
-            </div>
-
-            <button
-              type="button"
-              data-arch="robotics"
-              class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-2 text-xs font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
-            >
-              <svg class="h-4 w-4 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                <path d="M8 21h8M12 17v4"></path>
-              </svg>
-              <span>Inspect Architecture</span>
-            </button>
-          </div>
-
-          <p class="mt-3 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-            Competition robot control software and closed-loop autonomous navigation routines engineered
-            for FIRST Robotics Team 6070.
-          </p>
-
-          <ul class="mt-5 space-y-2 text-sm text-[var(--text)]/90">
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"></span>
-              <span>Engineered closed-loop PID control algorithms and multi-step autonomous scoring routines using PathPlanner and odometry/gyroscope sensor feedback.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"></span>
-              <span>Debugged real-time hardware-software integration across CAN bus motor controllers (TalonFX/SPARK MAX) and pneumatics via telemetry dashboards.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"></span>
-              <span>Coordinated an 8-developer subteam using Git/GitHub feature-branch workflows and code reviews to integrate drivetrain and subsystem modules.</span>
-            </li>
-          </ul>
-
-          <div class="mt-6 flex flex-wrap gap-2 border-t border-[var(--border)] pt-5">
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">Java</span>
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">WPILib</span>
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">PathPlanner</span>
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">PID Control</span>
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">CAN Bus</span>
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">Git/GitHub</span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 02 / EXPERIENCE                                                     -->
-    <!-- =================================================================== -->
-    <section id="experience" class="border-t border-[var(--border)]">
-      <div class="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 scroll-mt-16">
-        <div class="mb-10">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">02 / Experience</p>
-          <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Leadership &amp; Work History</h2>
-        </div>
-
-        <div class="space-y-6">
-          <!-- Role 1 -->
-          <article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-7">
-            <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-center">
-              <div>
-                <h3 class="text-lg font-bold">Robotics Programming Lead</h3>
-                <p class="text-sm font-medium text-[var(--accent)]">FIRST Robotics - Team 6070</p>
-              </div>
-              <div class="font-mono text-xs text-[var(--muted)] sm:text-right">
-                <p>Sept 2022 – Jun 2024</p>
-                <p>Mississauga, Canada</p>
-              </div>
-            </div>
-
-            <ul class="mt-4 space-y-2 text-sm text-[var(--text)]/90">
-              <li class="flex items-start gap-2.5">
-                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"></span>
-                <span>Led robot control software development in Java (WPILib) across an 8-developer team using Git/GitHub feature branches and code reviews.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"></span>
-                <span>Built closed-loop PID control and autonomous routines with PathPlanner, odometry, and gyroscope feedback, debugging CAN bus hardware via telemetry dashboards.</span>
-              </li>
-            </ul>
-          </article>
-
-          <!-- Role 2 -->
-          <article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-7">
-            <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-center">
-              <div>
-                <h3 class="text-lg font-bold">Team Member</h3>
-                <p class="text-sm font-medium text-[var(--accent)]">KFC</p>
-              </div>
-              <div class="font-mono text-xs text-[var(--muted)] sm:text-right">
-                <p>June 2025 – Sept 2026</p>
-                <p>Mississauga, Canada</p>
-              </div>
-            </div>
-
-            <ul class="mt-4 space-y-2 text-sm text-[var(--text)]/90">
-              <li class="flex items-start gap-2.5">
-                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"></span>
-                <span>Delivered reliable customer service and rapid order processing in a high-volume environment while managing cash, inventory counts, and cross-station operations.</span>
-              </li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 03 / SKILLS & EDUCATION                                             -->
-    <!-- =================================================================== -->
-    <section id="skills" class="border-t border-[var(--border)]">
-      <div class="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 scroll-mt-16">
-        <div class="mb-10">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">03 / Skills &amp; Education</p>
-          <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Technical Toolkit &amp; Academics</h2>
-        </div>
-
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <!-- Left: Technical Skills (7 cols) -->
-          <div class="space-y-5 lg:col-span-7">
-            <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
-              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-                Languages
-              </h3>
-              <div class="mt-3 flex flex-wrap gap-2">
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">Python</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">Java</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">TypeScript</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">JavaScript</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">C</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">SQL</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">Bash</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">HTML/CSS</span>
-              </div>
-            </div>
-
-            <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
-              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-                Frameworks &amp; Libraries
-              </h3>
-              <div class="mt-3 flex flex-wrap gap-2">
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">React</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">Node.js</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">Next.js</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">Pygame</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">Pytest</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">Tailwind CSS</span>
-              </div>
-            </div>
-
-            <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
-              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
-                Databases &amp; Developer Tools
-              </h3>
-              <div class="mt-3 flex flex-wrap gap-2">
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">PostgreSQL</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">Prisma ORM</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">AWS S3</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">Linux</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">Git</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">GitHub</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">REST APIs</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">JWT</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">VS Code</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">PyCharm</span>
-                <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1 font-mono text-xs">VMware</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: Education (5 cols) -->
-          <div class="space-y-5 lg:col-span-5">
-            <article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
-              <span class="inline-block rounded-lg bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--accent)]">
-                3.5 GPA
-              </span>
-              <h3 class="mt-3 text-lg font-bold">Toronto Metropolitan University (TMU)</h3>
-              <p class="mt-1 text-sm text-[var(--text)]/90">
-                Honors Bachelor of Science, Computer Science
-              </p>
-              <p class="mt-3 font-mono text-xs text-[var(--muted)]">
-                Sept 2025 – Apr 2029 • Toronto, Canada
-              </p>
-            </article>
-
-            <article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
-              <h3 class="text-lg font-bold">Glenforest Secondary School</h3>
-              <p class="mt-1 text-sm text-[var(--text)]/90">
-                High School Diploma
-              </p>
-              <p class="mt-3 font-mono text-xs text-[var(--muted)]">
-                Sept 2020 – Jun 2024 • Mississauga, Canada
-              </p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- 04 / CONTACT                                                        -->
-    <!-- =================================================================== -->
-    <section id="contact" class="border-t border-[var(--border)]">
-      <div class="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20 scroll-mt-16">
-        <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-10">
-          <p class="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">04 / Contact</p>
-          <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Let’s Connect</h2>
-          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-            I’m currently seeking 2027 Software Engineering, Full-Stack, or Data Co-op roles in Toronto,
-            the GTA, or remote. Reach out directly via email, phone, or LinkedIn.
-          </p>
-
-          <div class="mt-7 flex flex-wrap items-center gap-3">
-            <a
-              href="mailto:malik0umar168@gmail.com"
-              class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-slate-950 hover:opacity-90 transition-opacity"
-            >
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-              </svg>
-              <span>malik0umar168@gmail.com</span>
             </a>
+          </div>
 
-            <button
-              type="button"
-              data-copy-email
-              class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-sm font-medium text-[var(--text)] hover:border-[var(--accent)] transition-colors"
-            >
-              <svg class="h-4 w-4 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-              </svg>
-              <span class="copy-email-text">Copy Email</span>
-            </button>
-
-            <a
-              href="tel:437-937-7447"
-              class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 font-mono text-xs sm:text-sm text-[var(--text)] hover:border-[var(--accent)] transition-colors"
-            >
-              437-937-7447
+          <div class="val-btn-wrap">
+            <a href="#contact" class="val-btn val-btn-secondary">
+              <span>Get in Touch</span>
             </a>
+          </div>
 
-            <a
-              href="https://www.linkedin.com/in/umar-mal1k/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-sm font-medium text-[var(--text)] hover:border-[var(--accent)] transition-colors"
-            >
-              LinkedIn
-            </a>
-
+          <div class="flex items-center gap-5 sm:ml-4 pt-2 sm:pt-0 font-mono text-xs tracking-[0.08em] uppercase">
             <a
               href="https://github.com/umarmal1k"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-sm font-medium text-[var(--text)] hover:border-[var(--accent)] transition-colors"
+              class="text-muted hover:text-ink transition-colors inline-flex items-center gap-1.5 py-2"
             >
-              GitHub
+              <span>GitHub</span>
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="square" d="M7 17 17 7M9 7h8v8" />
+              </svg>
             </a>
+            <span class="text-[var(--border-strong)]" aria-hidden="true">/</span>
+            <a
+              href="https://www.linkedin.com/in/umar-mal1k/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-muted hover:text-ink transition-colors inline-flex items-center gap-1.5 py-2"
+            >
+              <span>LinkedIn</span>
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="square" d="M7 17 17 7M9 7h8v8" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Column Bottom Metadata Strip Inside Hero Frame -->
+      <div class="border-t border-hairline grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)] bg-base/40">
+        <div class="p-4 sm:px-6 sm:py-5">
+          <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted mb-1">Location</div>
+          <div class="font-sans text-sm font-medium text-ink">Toronto / Mississauga, ON</div>
+        </div>
+        <div class="p-4 sm:px-6 sm:py-5">
+          <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted mb-1">Education</div>
+          <div class="font-sans text-sm font-medium text-ink">TMU — B.Sc. CS (3.5 GPA)</div>
+        </div>
+        <div class="p-4 sm:px-6 sm:py-5 sm:border-t lg:border-t-0 border-hairline">
+          <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted mb-1">Focus</div>
+          <div class="font-sans text-sm font-medium text-ink">Full-Stack / Data / Cyber</div>
+        </div>
+        <div class="p-4 sm:px-6 sm:py-5 sm:border-t lg:border-t-0 border-hairline">
+          <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted mb-1">Status</div>
+          <div class="font-sans text-sm font-medium text-ink">Open to Co-op &amp; Internships</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. PROJECTS SECTION — TWO-PANE INTERACTIVE DOSSIER (3 PROJECTS)
+         ====================================================================== -->
+    <section id="projects" class="scroll-mt-24">
+      <!-- Section Header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 border-b border-hairline mb-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent mb-1.5">01 // Selected Work</p>
+          <h2 class="font-sans font-bold text-2xl sm:text-3xl tracking-tight text-ink">Projects</h2>
+        </div>
+        <p class="font-mono text-xs text-muted uppercase tracking-[0.1em]">
+          Active Dossiers: 03
+        </p>
+      </div>
+
+      <!-- Two-Pane Tactical Dossier Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Pane: Selector List -->
+        <div class="lg:col-span-4 flex flex-col gap-3" role="tablist" aria-label="Project Selector">
+          <!-- Tab 01: MemoryKiosk -->
+          <button
+            id="tab-memorykiosk"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="dossier-panel"
+            data-project="memorykiosk"
+            class="dossier-tab is-active text-left p-5 w-full cursor-pointer focus:outline-none"
+          >
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] font-semibold tracking-[0.12em] text-accent uppercase">01 // MEMORYKIOSK</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 uppercase tracking-[0.08em] badge-wip">In Progress</span>
+            </div>
+            <p class="font-sans font-semibold text-base text-ink">MemoryKiosk</p>
+            <p class="font-mono text-[11px] text-muted mt-1.5">Next.js · TypeScript · PostgreSQL · AWS S3</p>
+          </button>
+
+          <!-- Tab 02: Geopolitical Trade Pulse -->
+          <button
+            id="tab-tradepulse"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="dossier-panel"
+            data-project="tradepulse"
+            class="dossier-tab text-left p-5 w-full cursor-pointer focus:outline-none"
+          >
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] font-semibold tracking-[0.12em] text-muted uppercase">02 // GEOPOLITICAL TRADE PULSE</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 uppercase tracking-[0.08em] badge-wip">In Progress</span>
+            </div>
+            <p class="font-sans font-semibold text-base text-ink">Geopolitical Trade Pulse</p>
+            <p class="font-mono text-[11px] text-muted mt-1.5">Python · FastAPI · Pandas · PostgreSQL</p>
+          </button>
+
+          <!-- Tab 03: Telecom Spatial Visualizer -->
+          <button
+            id="tab-telecom"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="dossier-panel"
+            data-project="telecom"
+            class="dossier-tab text-left p-5 w-full cursor-pointer focus:outline-none"
+          >
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] font-semibold tracking-[0.12em] text-muted uppercase">03 // TELECOM SPATIAL VISUALIZER</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 uppercase tracking-[0.08em] badge-ok">Completed</span>
+            </div>
+            <p class="font-sans font-semibold text-base text-ink">Telecom Billing &amp; Spatial Map Visualizer</p>
+            <p class="font-mono text-[11px] text-muted mt-1.5">Python · Pygame · OOP · Pytest</p>
+          </button>
+        </div>
+
+        <!-- Right Pane: Active Project Dossier -->
+        <div
+          id="dossier-panel"
+          role="tabpanel"
+          aria-labelledby="tab-memorykiosk"
+          class="lg:col-span-8 tactical-frame corner-ticks-tr p-6 sm:p-8"
+        >
+          <!-- Dynamically populated by JS (initial content rendered cleanly on load) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. LOADOUT SECTION — VALORANT ABILITY-BAR SKILL FILTER
+         ====================================================================== -->
+    <section id="loadout" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 border-b border-hairline mb-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent mb-1.5">02 // Technical Stack</p>
+          <h2 class="font-sans font-bold text-2xl sm:text-3xl tracking-tight text-ink">Loadout</h2>
+        </div>
+        <p class="font-mono text-[11px] text-muted uppercase tracking-[0.1em]">
+          Press <span class="text-ink font-semibold">[Q] [E] [C] [X]</span> or <span class="text-ink font-semibold">[A]</span> to reset
+        </p>
+      </div>
+
+      <!-- Ability Bar Filter Controls -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-6" role="group" aria-label="Filter technical skills">
+        <button type="button" data-filter="all" class="ability-btn is-active flex items-center gap-2.5 px-3.5 py-3 text-left cursor-pointer">
+          <span class="keycap">A</span>
+          <span class="font-mono text-xs uppercase tracking-[0.08em] truncate">All Systems</span>
+        </button>
+
+        <button type="button" data-filter="languages" class="ability-btn flex items-center gap-2.5 px-3.5 py-3 text-left cursor-pointer">
+          <span class="keycap">Q</span>
+          <span class="font-mono text-xs uppercase tracking-[0.08em] truncate">Languages</span>
+        </button>
+
+        <button type="button" data-filter="frameworks" class="ability-btn flex items-center gap-2.5 px-3.5 py-3 text-left cursor-pointer">
+          <span class="keycap">E</span>
+          <span class="font-mono text-xs uppercase tracking-[0.08em] truncate">Frameworks</span>
+        </button>
+
+        <button type="button" data-filter="datacloud" class="ability-btn flex items-center gap-2.5 px-3.5 py-3 text-left cursor-pointer">
+          <span class="keycap">C</span>
+          <span class="font-mono text-xs uppercase tracking-[0.08em] truncate">Data &amp; Cloud</span>
+        </button>
+
+        <button type="button" data-filter="security" class="ability-btn col-span-2 sm:col-span-1 flex items-center gap-2.5 px-3.5 py-3 text-left cursor-pointer">
+          <span class="keycap">X</span>
+          <span class="font-mono text-xs uppercase tracking-[0.08em] truncate">Security &amp; Tools</span>
+        </button>
+      </div>
+
+      <!-- Loadout Grid Container -->
+      <div id="loadoutGrid" class="tactical-frame p-6 sm:p-8">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. EXPERIENCE & EDUCATION LEDGER
+         ====================================================================== -->
+    <section id="experience" class="scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 border-b border-hairline mb-8">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent mb-1.5">03 // Service Record</p>
+          <h2 class="font-sans font-bold text-2xl sm:text-3xl tracking-tight text-ink">Experience &amp; Education</h2>
+        </div>
+        <p class="font-mono text-xs text-muted uppercase tracking-[0.1em]">
+          Chronological Ledger
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Column: Experience (7 cols on desktop) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between pb-2 border-b border-hairline">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink">Experience</h3>
+            <span class="font-mono text-[11px] text-muted">04 ENTRIES</span>
+          </div>
+
+          <div class="divide-y divide-[var(--border)] border border-hairline bg-surface">
+            <!-- Entry 1: TMU Velocity -->
+            <article class="p-5 sm:p-6 hover:bg-elevated transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <h4 class="font-sans font-semibold text-base sm:text-lg text-ink">Web Developer</h4>
+                <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-accent font-medium">Current</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 font-mono text-xs text-muted">
+                <span class="text-ink/90">TMU Velocity</span>
+                <span aria-hidden="true">//</span>
+                <span>Toronto, ON</span>
+              </div>
+              <p class="mt-3 text-sm text-muted leading-relaxed">
+                Building and maintaining web interfaces and digital presence for TMU's autonomous racing team.
+              </p>
+            </article>
+
+            <!-- Entry 2: THRC -->
+            <article class="p-5 sm:p-6 hover:bg-elevated transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <h4 class="font-sans font-semibold text-base sm:text-lg text-ink">Software Member</h4>
+                <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-accent font-medium">Current</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 font-mono text-xs text-muted">
+                <span class="text-ink/90">TMU Humanoid Robotics Club (THRC)</span>
+                <span aria-hidden="true">//</span>
+                <span>Toronto, ON</span>
+              </div>
+              <p class="mt-3 text-sm text-muted leading-relaxed">
+                Contributing to software architecture and development for TMU's humanoid robotics team.
+              </p>
+            </article>
+
+            <!-- Entry 3: KFC -->
+            <article class="p-5 sm:p-6 hover:bg-elevated transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <h4 class="font-sans font-semibold text-base sm:text-lg text-ink">Team Member</h4>
+                <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">June 2025 – Sept 2026</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 font-mono text-xs text-muted">
+                <span class="text-ink/90">KFC</span>
+                <span aria-hidden="true">//</span>
+                <span>Mississauga, ON</span>
+              </div>
+              <p class="mt-3 text-sm text-muted leading-relaxed">
+                Delivered fast-paced customer service, handled cash and orders, managed inventory counts, and cross-trained across all workstation roles.
+              </p>
+            </article>
+
+            <!-- Entry 4: FIRST Robotics - Team 6070 (Exclusively in Experience) -->
+            <article class="p-5 sm:p-6 hover:bg-elevated transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <h4 class="font-sans font-semibold text-base sm:text-lg text-ink">Robotics Programming Lead</h4>
+                <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">Sept 2022 – Jun 2024</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 font-mono text-xs text-muted">
+                <span class="text-ink/90">FIRST Robotics - Team 6070</span>
+                <span aria-hidden="true">//</span>
+                <span>Mississauga, ON</span>
+              </div>
+              <p class="mt-3 text-sm text-muted leading-relaxed">
+                Developed robot control software in Java/WPILib, led a team of 8 developers using Git/GitHub feature-branch workflows and code reviews, engineered closed-loop PID and PathPlanner autonomous routines with odometry/gyroscope feedback, and debugged CAN bus TalonFX/SPARK MAX motor controllers and pneumatics via telemetry dashboards.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Right Column: Education (5 cols on desktop) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center justify-between pb-2 border-b border-hairline">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink">Education</h3>
+            <span class="font-mono text-[11px] text-muted">02 ENTRIES</span>
+          </div>
+
+          <div class="divide-y divide-[var(--border)] border border-hairline bg-surface">
+            <!-- Education 1: TMU -->
+            <article class="p-5 sm:p-6 hover:bg-elevated transition-colors">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-accent font-medium">Sept 2025 – Apr 2029</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 border border-hairline text-ink">3.5 GPA</span>
+              </div>
+              <h4 class="font-sans font-semibold text-base sm:text-lg text-ink">Toronto Metropolitan University (TMU)</h4>
+              <p class="font-sans text-sm text-ink/90 mt-1">Honors B.Sc. in Computer Science</p>
+              <p class="font-mono text-xs text-muted mt-2">Toronto, ON</p>
+            </article>
+
+            <!-- Education 2: Glenforest Secondary School -->
+            <article class="p-5 sm:p-6 hover:bg-elevated transition-colors">
+              <div class="mb-1.5">
+                <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">Sept 2020 – Jun 2024</span>
+              </div>
+              <h4 class="font-sans font-semibold text-base sm:text-lg text-ink">Glenforest Secondary School</h4>
+              <p class="font-sans text-sm text-ink/90 mt-1">High School Diploma</p>
+              <p class="font-mono text-xs text-muted mt-2">Mississauga, ON</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. CONTACT SECTION (NO PHONE NUMBER)
+         ====================================================================== -->
+    <section id="contact" class="scroll-mt-24">
+      <div class="tactical-frame corner-ticks-tr p-6 sm:p-10 lg:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <p class="font-mono text-xs uppercase tracking-[0.16em] text-accent mb-2">04 // Direct Comms</p>
+            <h2 class="font-sans font-bold text-2xl sm:text-4xl tracking-tight text-ink">
+              Let's build something solid.
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-muted max-w-xl leading-relaxed">
+              Open to software engineering internships, full-stack collaborations, robotics projects, and conversations around cybersecurity.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <!-- Email Display + One-Click Copy -->
+            <div class="border border-hairline bg-base p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted mb-0.5">Direct Email</div>
+                <a
+                  href="mailto:malik0umar168@gmail.com"
+                  class="font-mono text-sm text-ink hover:text-[#FF4655] transition-colors break-all"
+                >
+                  malik0umar168@gmail.com
+                </a>
+              </div>
+
+              <button
+                id="copyEmailBtn"
+                type="button"
+                class="shrink-0 inline-flex items-center justify-center gap-2 px-3.5 py-2.5 border border-strong bg-surface hover:border-[#FF4655] hover:text-[#FF4655] font-mono text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="0" />
+                  <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+                </svg>
+                <span>Copy Email</span>
+              </button>
+            </div>
+
+            <!-- External Links -->
+            <div class="grid grid-cols-2 gap-3">
+              <a
+                href="https://github.com/umarmal1k"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between px-4 py-3.5 border border-hairline bg-base hover:border-[#FF4655] transition-colors group"
+              >
+                <span class="font-mono text-xs uppercase tracking-[0.12em] text-ink group-hover:text-[#FF4655] transition-colors">GitHub</span>
+                <svg class="w-3.5 h-3.5 text-muted group-hover:text-[#FF4655] transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="square" d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/umar-mal1k/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between px-4 py-3.5 border border-hairline bg-base hover:border-[#FF4655] transition-colors group"
+              >
+                <span class="font-mono text-xs uppercase tracking-[0.12em] text-ink group-hover:text-[#FF4655] transition-colors">LinkedIn</span>
+                <svg class="w-3.5 h-3.5 text-muted group-hover:text-[#FF4655] transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="square" d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- =================================================================== -->
-  <!-- FOOTER                                                              -->
-  <!-- =================================================================== -->
-  <footer class="border-t border-[var(--border)]">
-    <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-4 py-8 text-xs text-[var(--muted)] sm:flex-row sm:px-6">
-      <p>Umar Malik • Toronto, Ontario</p>
-      <div class="flex items-center gap-4">
-        <a href="https://github.com/umarmal1k" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text)]">GitHub</a>
-        <a href="https://www.linkedin.com/in/umar-mal1k/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text)]">LinkedIn</a>
-        <a href="mailto:malik0umar168@gmail.com" class="hover:text-[var(--text)]">Email</a>
-      </div>
+  <!-- Minimal Footer -->
+  <footer class="border-t border-hairline mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-muted">
+      <span>Umar Malik &copy; 2026</span>
+      <span class="uppercase tracking-[0.12em]">Toronto / Mississauga, ON</span>
     </div>
   </footer>
 
-  <!-- =================================================================== -->
-  <!-- ARCHITECTURE & TECHNICAL BREAKDOWN MODAL                            -->
-  <!-- =================================================================== -->
+  <!-- ========================================================================
+       ARCHITECTURE SVG MODAL
+       ======================================================================== -->
   <div
-    id="arch-modal"
+    id="archModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 modal-backdrop"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="arch-title"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+    aria-labelledby="archModalTitle"
   >
-    <div class="w-full max-w-2xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl sm:p-8">
-      <div class="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
+    <div class="tactical-frame corner-ticks-tr w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between gap-4 px-5 py-4 sm:px-6 border-b border-hairline bg-base/60">
         <div>
-          <span id="arch-badge" class="font-mono text-xs text-[var(--accent)]"></span>
-          <h3 id="arch-title" class="mt-1 text-xl font-bold"></h3>
+          <p id="archModalEyebrow" class="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">SYSTEM ARCHITECTURE</p>
+          <h3 id="archModalTitle" class="font-sans font-bold text-lg sm:text-xl text-ink mt-0.5">Architecture Blueprint</h3>
         </div>
         <button
-          id="arch-close"
+          id="closeModalBtn"
           type="button"
-          aria-label="Close technical breakdown"
-          class="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg)] text-[var(--muted)] hover:text-[var(--text)]"
+          aria-label="Close architecture modal"
+          class="p-2.5 border border-hairline hover:border-[#FF4655] text-ink hover:text-[#FF4655] transition-colors font-mono text-xs uppercase cursor-pointer"
         >
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18M6 6l12 12"></path>
-          </svg>
+          ESC // CLOSE
         </button>
       </div>
 
-      <div class="mt-5 space-y-5">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-wider text-[var(--muted)]">Data &amp; Control Flow</p>
-          <div id="arch-steps" class="mt-2.5 flex flex-wrap items-center gap-2"></div>
+      <!-- Modal Diagram Body -->
+      <div class="p-5 sm:p-8 bg-surface">
+        <div id="archModalDiagram" class="w-full overflow-x-auto border border-hairline bg-base p-4 sm:p-6">
+          <!-- Theme-aware inline SVG injected here -->
         </div>
-
-        <div>
-          <p class="font-mono text-xs uppercase tracking-wider text-[var(--muted)]">Engineering Decisions</p>
-          <ul id="arch-notes" class="mt-2.5 space-y-2 text-sm text-[var(--text)]/90"></ul>
-        </div>
-      </div>
-
-      <div class="mt-6 flex items-center justify-end gap-3 border-t border-[var(--border)] pt-4">
-        <a
-          href="https://github.com/umarmal1k"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-slate-950 hover:opacity-90"
-        >
-          <span>View GitHub Profile</span>
-          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 7h10v10M7 17 17 7"></path>
-          </svg>
-        </a>
+        <p id="archModalCaption" class="mt-4 font-mono text-xs text-muted leading-relaxed"></p>
       </div>
     </div>
   </div>
 
-  <!-- =================================================================== -->
-  <!-- MINIMAL VANILLA JAVASCRIPT                                          -->
-  <!-- =================================================================== -->
+  <!-- ========================================================================
+       TOAST NOTIFICATION (COPY EMAIL FEEDBACK)
+       ======================================================================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 border border-[#FF4655] bg-surface text-ink font-mono text-xs font-semibold uppercase tracking-[0.12em] shadow-lg"
+  >
+    <span class="w-2 h-2 bg-[#FF4655]" aria-hidden="true"></span>
+    <span>COPIED TO CLIPBOARD</span>
+  </div>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT — INTERACTIVE LOGIC
+       ======================================================================== -->
   <script>
-    const ARCHITECTURES = {
-      memorykiosk: {
-        badge: 'System Architecture • MemoryKiosk',
-        title: 'MemoryKiosk Data & Media Pipeline',
-        steps: [
-          'Caregiver Dashboard (RBAC)',
-          'Next.js API & Prisma ORM',
-          'PostgreSQL + AWS S3 Media Pipeline',
-          'WCAG AAA Kiosk Display & Web Audio',
-        ],
-        notes: [
-          'Decouples a zero-click, read-only patient display from a password-protected caregiver admin dashboard via Role-Based Access Control.',
-          'Models relational family tree links, timeline events, and daily schedules in PostgreSQL using Prisma ORM.',
-          'Streams uploaded family photos and Web Audio API voice notes from AWS S3 while keeping the kiosk UI compliant with WCAG AAA contrast and 60px+ touch targets.',
-        ],
-      },
-      telecom: {
-        badge: 'System Architecture • Python Simulation',
-        title: 'Telecom Billing & Spatial Map Visualizer',
-        steps: [
-          'JSON Call Event Logs',
-          'OOP Abstract Class Hierarchy',
-          'Custom Query & Billing Engine (Pytest)',
-          'Pygame Toronto Spatial Map',
-        ],
-        notes: [
-          'Structures cellular contracts, billing tiers, and call events through abstract base classes and inheritance.',
-          'Filters high-volume JSON event logs by Toronto geographic bounds, call duration, and customer ID.',
-          'Validates billing calculations with Pytest unit tests before plotting spatial call activity onto an interactive Pygame coordinate map.',
-        ],
-      },
-      robotics: {
-        badge: 'System Architecture • FRC Team 6070',
-        title: 'Autonomous Robot Control Software',
-        steps: [
-          'Odometry & Gyro Sensors',
-          'Closed-Loop PID & PathPlanner',
-          'WPILib Subsystem Modules',
-          'CAN Bus Controllers & Telemetry',
-        ],
-        notes: [
-          'Fuses wheel odometry and gyroscope heading feedback with closed-loop PID controllers for deterministic autonomous paths.',
-          'Isolates drivetrain and scoring mechanisms into modular WPILib subsystems integrated via Git/GitHub feature branches.',
-          'Monitors CAN bus motor controllers (TalonFX/SPARK MAX) and pneumatics in real time through live telemetry dashboards.',
-        ],
-      },
-    };
+    (function () {
+      'use strict';
 
-    // 1. Dark / Light Theme Toggle
-    const themeToggle = document.getElementById('theme-toggle');
-    const iconSun = document.getElementById('icon-sun');
-    const iconMoon = document.getElementById('icon-moon');
+      /* ----------------------------------------------------------------------
+         1. DATA DEFINITIONS: PROJECTS (3 CORE PROJECTS) & LOADOUT
+         ---------------------------------------------------------------------- */
+      const PROJECTS = {
+        memorykiosk: {
+          code: '01 // MEMORYKIOSK',
+          title: 'MemoryKiosk',
+          status: 'IN PROGRESS',
+          statusClass: 'badge-wip',
+          stack: [
+            'React', 'Next.js', 'TypeScript', 'PostgreSQL',
+            'Prisma ORM', 'AWS S3', 'Tailwind CSS', 'Node.js'
+          ],
+          description:
+            'Full-stack web app built to display memories, interactive family trees and timelines, daily schedules, weather, and orientation cues for individuals with memory loss.',
+          highlights: [
+            'Designed a relational PostgreSQL schema with Prisma ORM to model family tree connections and timeline memories via Next.js.',
+            'Configured an AWS S3 cloud storage pipeline and integrated the Web Audio API for family photo uploads and voice note playback.',
+            'Built a password-protected caregiver admin dashboard with Role-Based Access Control (RBAC) for remote schedule and media management.',
+            'Implemented WCAG AAA accessibility with high-contrast themes, 60px+ touch targets, and a custom idle timer slideshow hook.'
+          ],
+          archCaption:
+            'Data flow: Accessible Kiosk UI and RBAC-protected Caregiver Admin communicate with Next.js API routes, persisting relational records in PostgreSQL via Prisma ORM and media assets in AWS S3 alongside Web Audio API voice playback.',
+          archSvg: `
+            <svg viewBox="0 0 820 330" class="w-full h-auto min-w-[600px]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MemoryKiosk System Architecture Diagram">
+              <defs>
+                <marker id="arrow-mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+                </marker>
+              </defs>
 
-    themeToggle.addEventListener('click', () => {
-      const isLight = document.documentElement.classList.toggle('light');
-      iconSun.classList.toggle('hidden', isLight);
-      iconMoon.classList.toggle('hidden', !isLight);
-    });
+              <!-- Subtle background blueprint grid -->
+              <rect x="0" y="0" width="820" height="330" fill="var(--bg)" />
 
-    // 2. Architecture Breakdown Modal
-    const modal = document.getElementById('arch-modal');
-    const closeModal = () => {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    };
+              <!-- Layer Labels -->
+              <text x="20" y="24" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">01 // CLIENT LAYER</text>
+              <text x="315" y="24" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">02 // APPLICATION SERVER</text>
+              <text x="580" y="24" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">03 // DATA &amp; MEDIA</text>
 
-    document.querySelectorAll('[data-arch]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const data = ARCHITECTURES[btn.dataset.arch];
-        if (!data) return;
-        document.getElementById('arch-badge').textContent = data.badge;
-        document.getElementById('arch-title').textContent = data.title;
-        document.getElementById('arch-steps').innerHTML = data.steps
-          .map((step, i) => `
-            <span class="rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 font-mono text-xs">${step}</span>
-            ${i < data.steps.length - 1 ? '<span class="font-mono text-xs text-[var(--accent)]">→</span>' : ''}
-          `)
-          .join('');
-        document.getElementById('arch-notes').innerHTML = data.notes
-          .map((note) => `<li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"></span><span>${note}</span></li>`)
-          .join('');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
+              <!-- Node 1A: Client Kiosk UI -->
+              <rect x="20" y="45" width="230" height="105" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <rect x="20" y="45" width="4" height="105" fill="var(--accent)" />
+              <text x="36" y="72" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Client Kiosk UI</text>
+              <text x="36" y="92" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10">WCAG AAA ACCESSIBILITY</text>
+              <text x="36" y="114" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• 60px+ Touch Targets</text>
+              <text x="36" y="132" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Idle Timer Slideshow Hook</text>
+
+              <!-- Node 1B: Caregiver Admin -->
+              <rect x="20" y="185" width="230" height="105" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <rect x="20" y="185" width="4" height="105" fill="var(--ink)" />
+              <text x="36" y="212" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Caregiver Admin</text>
+              <text x="36" y="232" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10">PASSWORD + RBAC GUARD</text>
+              <text x="36" y="254" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Remote Schedule Editor</text>
+              <text x="36" y="272" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Photo &amp; Voice Uploads</text>
+
+              <!-- Node 2: Next.js App / API Routes -->
+              <rect x="315" y="100" width="200" height="135" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="1.5" />
+              <text x="331" y="130" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700">Next.js App</text>
+              <text x="331" y="150" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10">API ROUTES / NODE.JS</text>
+              <line x1="331" y1="164" x2="499" y2="164" stroke="var(--border)" stroke-width="1" />
+              <text x="331" y="184" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Auth &amp; RBAC Checks</text>
+              <text x="331" y="202" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Presigned S3 URLs</text>
+              <text x="331" y="220" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Timeline &amp; Tree API</text>
+
+              <!-- Node 3A: PostgreSQL + Prisma -->
+              <rect x="580" y="45" width="220" height="105" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <rect x="580" y="45" width="220" height="3" fill="var(--accent)" />
+              <text x="596" y="74" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">PostgreSQL</text>
+              <text x="596" y="94" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10">PRISMA ORM SCHEMA</text>
+              <text x="596" y="116" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Family Tree Relations</text>
+              <text x="596" y="134" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Memories &amp; Schedules</text>
+
+              <!-- Node 3B: AWS S3 + Web Audio -->
+              <rect x="580" y="185" width="220" height="105" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <rect x="580" y="185" width="220" height="3" fill="var(--ink)" />
+              <text x="596" y="214" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">AWS S3 + Web Audio</text>
+              <text x="596" y="234" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10">CLOUD MEDIA PIPELINE</text>
+              <text x="596" y="256" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Family Photo Storage</text>
+              <text x="596" y="274" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Voice Note Playback</text>
+
+              <!-- Connecting Arrows -->
+              <path d="M 250 98 L 282 98 L 282 145 L 311 145" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-mk)" />
+              <path d="M 250 238 L 282 238 L 282 190 L 311 190" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-mk)" />
+              <path d="M 515 145 L 548 145 L 548 98 L 576 98" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-mk)" />
+              <path d="M 515 190 L 548 190 L 548 238 L 576 238" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-mk)" />
+            </svg>
+          `
+        },
+
+        tradepulse: {
+          code: '02 // GEOPOLITICAL TRADE PULSE',
+          title: 'Geopolitical Trade Pulse',
+          status: 'IN PROGRESS',
+          statusClass: 'badge-wip',
+          stack: [
+            'Python', 'FastAPI', 'Pandas', 'PostgreSQL',
+            'Pydantic', 'REST APIs', 'React'
+          ],
+          description:
+            'Data engineering and financial analytics platform tracking how global geopolitical disruptions (sanctions, conflicts, trade policy shifts) impact macroeconomic commodity markets such as crude oil, gold, and wheat.',
+          highlights: [
+            'Built an automated ingestion pipeline in Python and FastAPI pulling financial market pricing and global news feeds across public REST APIs.',
+            'Engineered a Pandas time-series engine aligning mismatched trading calendars to compute moving averages, price volatility, headline impact sentiment scores, and event-to-market correlations.',
+            'Hardened the API layer with strict Pydantic payload validation/sanitization, slowapi rate limiting, and CORS/security headers.'
+          ],
+          archCaption:
+            'Pipeline flow: External Market & News REST APIs enter FastAPI protected by Pydantic validation and slowapi rate limiting, feed into the Pandas time-series and sentiment engine, persist to PostgreSQL, and render on the React Analytics Dashboard.',
+          archSvg: `
+            <svg viewBox="0 0 820 290" class="w-full h-auto min-w-[600px]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Geopolitical Trade Pulse System Architecture Diagram">
+              <defs>
+                <marker id="arrow-tp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+                </marker>
+              </defs>
+
+              <rect x="0" y="0" width="820" height="290" fill="var(--bg)" />
+
+              <!-- Stage Labels -->
+              <text x="20" y="28" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4">01 // SOURCES</text>
+              <text x="205" y="28" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4">02 // API GATEWAY</text>
+              <text x="415" y="28" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4">03 // ANALYTICS</text>
+              <text x="630" y="28" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4">04 // STORE &amp; UI</text>
+
+              <!-- Box 1: Market & News REST APIs -->
+              <rect x="20" y="55" width="150" height="165" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <rect x="20" y="55" width="4" height="165" fill="var(--ink)" />
+              <text x="34" y="85" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Market &amp; News</text>
+              <text x="34" y="103" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">REST APIs</text>
+              <text x="34" y="128" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10">PUBLIC FEEDS</text>
+              <text x="34" y="152" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Oil / Gold / Wheat</text>
+              <text x="34" y="170" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Global Headlines</text>
+              <text x="34" y="188" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Trade Events</text>
+
+              <!-- Box 2: FastAPI + Pydantic + Rate Limiter -->
+              <rect x="205" y="55" width="175" height="165" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="1.5" />
+              <text x="220" y="85" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">FastAPI</text>
+              <text x="220" y="103" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Ingestion Layer</text>
+              <text x="220" y="128" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10">API SECURITY GUARD</text>
+              <text x="220" y="152" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Pydantic Schemas</text>
+              <text x="220" y="170" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• slowapi Rate Limit</text>
+              <text x="220" y="188" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• CORS &amp; Headers</text>
+
+              <!-- Box 3: Pandas Time-Series & Sentiment Engine -->
+              <rect x="415" y="55" width="180" height="165" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <rect x="415" y="55" width="180" height="3" fill="var(--accent)" />
+              <text x="430" y="85" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Pandas Engine</text>
+              <text x="430" y="105" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10">TIME-SERIES &amp; NLP</text>
+              <text x="430" y="132" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Calendar Alignment</text>
+              <text x="430" y="150" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Moving Averages</text>
+              <text x="430" y="168" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Volatility Scoring</text>
+              <text x="430" y="186" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Event Correlation</text>
+
+              <!-- Box 4A: PostgreSQL -->
+              <rect x="630" y="55" width="170" height="72" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <rect x="630" y="55" width="170" height="3" fill="var(--ink)" />
+              <text x="644" y="82" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">PostgreSQL</text>
+              <text x="644" y="102" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Normalized Time-Series</text>
+
+              <!-- Box 4B: React Analytics Dashboard -->
+              <rect x="630" y="148" width="170" height="72" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <rect x="630" y="148" width="170" height="3" fill="var(--accent)" />
+              <text x="644" y="175" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">React Dashboard</text>
+              <text x="644" y="195" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">Event &amp; Price Overlay</text>
+
+              <!-- Arrows -->
+              <line x1="170" y1="138" x2="201" y2="138" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrow-tp)" />
+              <line x1="380" y1="138" x2="411" y2="138" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrow-tp)" />
+              <path d="M 595 118 L 612 118 L 612 91 L 626 91" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-tp)" />
+              <line x1="715" y1="127" x2="715" y2="144" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arrow-tp)" />
+            </svg>
+          `
+        },
+
+        telecom: {
+          code: '03 // TELECOM SPATIAL VISUALIZER',
+          title: 'Telecom Billing & Spatial Map Visualizer',
+          status: 'COMPLETED',
+          statusClass: 'badge-ok',
+          stack: ['Python', 'Pygame', 'OOP', 'JSON', 'Pytest'],
+          description:
+            'Object-oriented Python simulation framework modeling cellular call activity, billing logic, and spatial routing across Toronto map coordinates.',
+          highlights: [
+            'Architected an OOP simulation framework using abstract class inheritance to model cellular call activity and spatial routing across Toronto coordinates.',
+            'Implemented custom filter algorithms to query JSON event logs by location coordinates, call duration, and customer ID.',
+            'Validated core billing calculations and edge cases with Pytest unit tests.',
+            'Integrated a Pygame visualizer to interactively map filtered call activity across Toronto.'
+          ],
+          archCaption:
+            'Pipeline flow: Raw JSON cellular event logs pass through custom spatial/duration/customer filter algorithms into an abstract-base-class OOP billing engine verified by Pytest, rendering interactive call routes on a Pygame Toronto map.',
+          archSvg: `
+            <svg viewBox="0 0 820 290" class="w-full h-auto min-w-[600px]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Telecom Billing and Spatial Map Visualizer Architecture Diagram">
+              <defs>
+                <marker id="arrow-tc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+                </marker>
+              </defs>
+
+              <rect x="0" y="0" width="820" height="290" fill="var(--bg)" />
+
+              <!-- Stage Headers -->
+              <text x="20" y="28" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4">01 // INPUT</text>
+              <text x="215" y="28" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4">02 // QUERY ENGINE</text>
+              <text x="425" y="28" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4">03 // DOMAIN CORE</text>
+              <text x="635" y="28" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.4">04 // RENDERER</text>
+
+              <!-- Box 1: JSON Event Logs -->
+              <rect x="20" y="55" width="160" height="145" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <rect x="20" y="55" width="4" height="145" fill="var(--ink)" />
+              <text x="34" y="85" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">JSON Event</text>
+              <text x="34" y="103" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Logs</text>
+              <text x="34" y="128" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10">RAW TELECOM DATA</text>
+              <text x="34" y="152" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Call Records</text>
+              <text x="34" y="170" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Lat/Lon Coords</text>
+
+              <!-- Box 2: Custom Filter Engine -->
+              <rect x="215" y="55" width="175" height="145" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <rect x="215" y="55" width="175" height="3" fill="var(--accent)" />
+              <text x="230" y="85" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Custom Filter</text>
+              <text x="230" y="103" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Engine</text>
+              <text x="230" y="128" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10">QUERY ALGORITHMS</text>
+              <text x="230" y="150" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Coordinates</text>
+              <text x="230" y="168" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Call Duration</text>
+              <text x="230" y="186" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Customer ID</text>
+
+              <!-- Box 3: OOP Billing Core -->
+              <rect x="425" y="55" width="175" height="145" fill="var(--surface-elevated)" stroke="var(--accent)" stroke-width="1.5" />
+              <text x="440" y="85" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">OOP Billing</text>
+              <text x="440" y="103" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Core</text>
+              <text x="440" y="128" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10">ABSTRACT CLASSES</text>
+              <text x="440" y="150" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Contract Hierarchy</text>
+              <text x="440" y="168" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Billing &amp; Routing</text>
+              <text x="440" y="186" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• History Tracking</text>
+
+              <!-- Box 4: Pygame Spatial Map Visualizer -->
+              <rect x="635" y="55" width="165" height="145" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.2" />
+              <rect x="635" y="55" width="165" height="3" fill="var(--ink)" />
+              <text x="650" y="85" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Pygame Map</text>
+              <text x="650" y="103" fill="var(--ink)" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">Visualizer</text>
+              <text x="650" y="128" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10">TORONTO SPATIAL UI</text>
+              <text x="650" y="150" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Interactive Canvas</text>
+              <text x="650" y="168" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="10">• Filtered Call Paths</text>
+
+              <!-- Pytest Verification Bar under OOP Core -->
+              <rect x="425" y="225" width="175" height="42" fill="var(--surface)" stroke="var(--badge-ok)" stroke-width="1.2" stroke-dasharray="4 3" />
+              <text x="512" y="250" text-anchor="middle" fill="var(--badge-ok)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">PYTEST UNIT TEST SUITE</text>
+              <line x1="512" y1="225" x2="512" y2="202" stroke="var(--badge-ok)" stroke-width="1.2" />
+
+              <!-- Pipeline Arrows -->
+              <line x1="180" y1="127" x2="211" y2="127" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrow-tc)" />
+              <line x1="390" y1="127" x2="421" y2="127" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrow-tc)" />
+              <line x1="600" y1="127" x2="631" y2="127" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arrow-tc)" />
+            </svg>
+          `
+        }
+      };
+
+      const LOADOUT_CATEGORIES = [
+        {
+          id: 'languages',
+          key: 'Q',
+          label: 'Languages',
+          items: ['Python', 'Java', 'TypeScript', 'JavaScript', 'C', 'Assembly', 'Lisp', 'SQL', 'Bash', 'HTML/CSS']
+        },
+        {
+          id: 'frameworks',
+          key: 'E',
+          label: 'Frameworks',
+          items: ['React', 'Next.js', 'Node.js', 'FastAPI', 'Tailwind CSS', 'Pygame', 'Pytest']
+        },
+        {
+          id: 'datacloud',
+          key: 'C',
+          label: 'Data & Cloud',
+          items: ['PostgreSQL', 'Prisma ORM', 'AWS S3', 'Pandas', 'Pydantic', 'REST APIs', 'Pre-Signed URLs']
+        },
+        {
+          id: 'security',
+          key: 'X',
+          label: 'Security & Tools',
+          items: ['Linux', 'Git', 'GitHub', 'JWT', 'RBAC', 'API Rate Limiting', 'VS Code', 'PyCharm', 'VMware']
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. THEME SYSTEM (TACTICAL DARK / DOSSIER BONE + LOCALSTORAGE)
+         ---------------------------------------------------------------------- */
+      const themeLabels = document.querySelectorAll('.theme-label');
+      const themeButtons = [
+        document.getElementById('themeToggleDesktop'),
+        document.getElementById('themeToggleMobile')
+      ];
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const displayLabel = theme === 'bone' ? 'BONE' : 'DARK';
+        themeLabels.forEach(function (el) {
+          el.textContent = displayLabel;
+        });
+        try {
+          localStorage.setItem('umar_portfolio_theme', theme);
+        } catch (err) {
+          // Ignore storage errors in restricted environments
+        }
+      }
+
+      // Sync button labels on initial load
+      const initialTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(initialTheme);
+
+      themeButtons.forEach(function (btn) {
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          const current = document.documentElement.getAttribute('data-theme');
+          applyTheme(current === 'dark' ? 'bone' : 'dark');
+        });
       });
-    });
 
-    document.getElementById('arch-close').addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+      /* ----------------------------------------------------------------------
+         3. MOBILE NAVIGATION DRAWER
+         ---------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
 
-    // 3. One-Click Email Copy
-    document.querySelectorAll('[data-copy-email]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const input = document.createElement('textarea');
-        input.value = 'malik0umar168@gmail.com';
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand('copy');
-        document.body.removeChild(input);
+      function setMobileDrawer(open) {
+        if (!mobileDrawer || !mobileMenuBtn) return;
+        mobileDrawer.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
 
-        const label = btn.querySelector('.copy-email-text');
-        const original = label.textContent;
-        label.textContent = 'Copied to clipboard';
-        setTimeout(() => { label.textContent = original; }, 2000);
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isHidden = mobileDrawer.classList.contains('hidden');
+          setMobileDrawer(isHidden);
+        });
+      }
+
+      mobileNavLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMobileDrawer(false);
+        });
       });
-    });
+
+      /* ----------------------------------------------------------------------
+         4. TWO-PANE PROJECT DOSSIER & ARCHITECTURE MODAL
+         ---------------------------------------------------------------------- */
+      let activeProjectKey = 'memorykiosk';
+      const dossierPanel = document.getElementById('dossier-panel');
+      const projectTabs = document.querySelectorAll('.dossier-tab');
+
+      const archModal = document.getElementById('archModal');
+      const archModalTitle = document.getElementById('archModalTitle');
+      const archModalEyebrow = document.getElementById('archModalEyebrow');
+      const archModalDiagram = document.getElementById('archModalDiagram');
+      const archModalCaption = document.getElementById('archModalCaption');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+
+      function renderProjectDossier(key) {
+        const project = PROJECTS[key];
+        if (!project || !dossierPanel) return;
+
+        activeProjectKey = key;
+
+        // Update tab active states
+        projectTabs.forEach(function (tab) {
+          const isMatch = tab.getAttribute('data-project') === key;
+          tab.classList.toggle('is-active', isMatch);
+          tab.setAttribute('aria-selected', String(isMatch));
+          const codeLabel = tab.querySelector('span');
+          if (codeLabel) {
+            codeLabel.classList.toggle('text-accent', isMatch);
+            codeLabel.classList.toggle('text-muted', !isMatch);
+          }
+        });
+
+        dossierPanel.setAttribute('aria-labelledby', 'tab-' + key);
+
+        const stackHtml = project.stack
+          .map(function (tech) {
+            return '<span class="font-mono text-[11px] px-2.5 py-1 border border-hairline bg-base text-ink">' + tech + '</span>';
+          })
+          .join('');
+
+        const highlightsHtml = project.highlights
+          .map(function (item) {
+            return (
+              '<li class="flex items-start gap-3 text-sm sm:text-[15px] text-muted leading-relaxed">' +
+                '<span class="mt-2 w-1.5 h-1.5 shrink-0 bg-[#FF4655]" aria-hidden="true"></span>' +
+                '<span>' + item + '</span>' +
+              '</li>'
+            );
+          })
+          .join('');
+
+        dossierPanel.innerHTML =
+          '<div class="panel-reveal">' +
+            '<div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-hairline">' +
+              '<span class="font-mono text-xs tracking-[0.14em] uppercase text-accent font-semibold">' + project.code + '</span>' +
+              '<span class="font-mono text-[11px] px-2.5 py-0.5 uppercase tracking-[0.1em] ' + project.statusClass + '">' + project.status + '</span>' +
+            '</div>' +
+
+            '<h3 class="mt-5 font-sans font-bold text-2xl sm:text-3xl text-ink tracking-tight">' + project.title + '</h3>' +
+
+            '<p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">' + project.description + '</p>' +
+
+            '<div class="mt-5 flex flex-wrap gap-2">' + stackHtml + '</div>' +
+
+            '<div class="mt-6 pt-6 border-t border-hairline">' +
+              '<h4 class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink font-semibold mb-4">Engineering Highlights</h4>' +
+              '<ul class="space-y-3">' + highlightsHtml + '</ul>' +
+            '</div>' +
+
+            '<div class="mt-8 pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-4">' +
+              '<div class="val-btn-wrap">' +
+                '<button type="button" id="inspectArchBtn" class="val-btn val-btn-primary">' +
+                  '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">' +
+                    '<path stroke-linecap="square" d="M4 5h6v6H4zM14 5h6v6h-6zM9 14h6v6H9zM10 8h4M7 11v6h2M17 11v6h-2" />' +
+                  '</svg>' +
+                  '<span>Inspect Architecture</span>' +
+                '</button>' +
+              '</div>' +
+              '<span class="font-mono text-[11px] text-muted uppercase tracking-[0.1em]">Interactive SVG Blueprint</span>' +
+            '</div>' +
+          '</div>';
+
+        const inspectBtn = document.getElementById('inspectArchBtn');
+        if (inspectBtn) {
+          inspectBtn.addEventListener('click', function () {
+            openArchModal(key);
+          });
+        }
+      }
+
+      function openArchModal(key) {
+        const project = PROJECTS[key];
+        if (!project || !archModal) return;
+
+        archModalEyebrow.textContent = project.code + ' // SYSTEM ARCHITECTURE';
+        archModalTitle.textContent = project.title;
+        archModalDiagram.innerHTML = project.archSvg;
+        archModalCaption.textContent = project.archCaption;
+
+        archModal.classList.remove('hidden');
+        archModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        if (closeModalBtn) closeModalBtn.focus();
+      }
+
+      function closeArchModal() {
+        if (!archModal) return;
+        archModal.classList.add('hidden');
+        archModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      projectTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          renderProjectDossier(tab.getAttribute('data-project'));
+        });
+      });
+
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', closeArchModal);
+      }
+
+      if (archModal) {
+        archModal.addEventListener('click', function (e) {
+          if (e.target === archModal) {
+            closeArchModal();
+          }
+        });
+      }
+
+      // Render initial project dossier
+      renderProjectDossier('memorykiosk');
+
+      /* ----------------------------------------------------------------------
+         5. LOADOUT SKILL FILTER + KEYBOARD SHORTCUTS (Q, E, C, X)
+         ---------------------------------------------------------------------- */
+      const loadoutGrid = document.getElementById('loadoutGrid');
+      const abilityButtons = document.querySelectorAll('.ability-btn');
+
+      function renderLoadout(filterId) {
+        if (!loadoutGrid) return;
+
+        abilityButtons.forEach(function (btn) {
+          const isMatch = btn.getAttribute('data-filter') === filterId;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-pressed', String(isMatch));
+        });
+
+        const visibleCategories = filterId === 'all'
+          ? LOADOUT_CATEGORIES
+          : LOADOUT_CATEGORIES.filter(function (cat) {
+              return cat.id === filterId;
+            });
+
+        const gridColsClass = visibleCategories.length === 1
+          ? 'grid-cols-1'
+          : 'grid-cols-1 md:grid-cols-2';
+
+        const cardsHtml = visibleCategories
+          .map(function (cat) {
+            const tagsHtml = cat.items
+              .map(function (skill) {
+                return (
+                  '<span class="font-mono text-xs px-3 py-1.5 border border-hairline bg-base text-ink hover:border-[#FF4655] transition-colors">' +
+                    skill +
+                  '</span>'
+                );
+              })
+              .join('');
+
+            return (
+              '<div class="panel-reveal border border-hairline bg-base/40 p-5">' +
+                '<div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-hairline">' +
+                  '<div class="flex items-center gap-2.5">' +
+                    '<span class="font-mono text-[11px] font-bold px-1.5 py-0.5 bg-[#FF4655] text-[#ECE8E1]">' + cat.key + '</span>' +
+                    '<h3 class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink">' + cat.label + '</h3>' +
+                  '</div>' +
+                  '<span class="font-mono text-[10px] text-muted">' + String(cat.items.length).padStart(2, '0') + ' ITEMS</span>' +
+                '</div>' +
+                '<div class="flex flex-wrap gap-2">' + tagsHtml + '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        loadoutGrid.innerHTML = '<div class="grid ' + gridColsClass + ' gap-5">' + cardsHtml + '</div>';
+      }
+
+      abilityButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderLoadout(btn.getAttribute('data-filter'));
+        });
+      });
+
+      // Global Keyboard Shortcuts: Escape (close modal/drawer) & Q/E/C/X (Loadout filter)
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeArchModal();
+          setMobileDrawer(false);
+          return;
+        }
+
+        // Ignore shortcuts if modal is open, modifier keys are pressed, or typing in form elements
+        const isModalOpen = archModal && !archModal.classList.contains('hidden');
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (isModalOpen || e.ctrlKey || e.metaKey || e.altKey || tag === 'input' || tag === 'textarea') {
+          return;
+        }
+
+        const keyMap = {
+          a: 'all',
+          q: 'languages',
+          e: 'frameworks',
+          c: 'datacloud',
+          x: 'security'
+        };
+
+        const pressed = e.key.toLowerCase();
+        if (keyMap[pressed]) {
+          renderLoadout(keyMap[pressed]);
+        }
+      });
+
+      // Initial Loadout render
+      renderLoadout('all');
+
+      /* ----------------------------------------------------------------------
+         6. ONE-CLICK COPY EMAIL + TOAST NOTIFICATION
+         ---------------------------------------------------------------------- */
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const toast = document.getElementById('toast');
+      const EMAIL_ADDRESS = 'malik0umar168@gmail.com';
+      let toastTimer = null;
+
+      function showToast() {
+        if (!toast) return;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 2400);
+      }
+
+      function copyTextToClipboard(text) {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = text;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.top = '-9999px';
+          tempInput.style.left = '-9999px';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast();
+        } catch (err) {
+          // Fallback to navigator.clipboard if execCommand is unavailable
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(showToast).catch(function () {});
+          }
+        }
+      }
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', function () {
+          copyTextToClipboard(EMAIL_ADDRESS);
+        });
+      }
+    })();
   </script>
 </body>
 </html>
