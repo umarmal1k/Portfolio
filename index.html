@@ -3,265 +3,257 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Umar Malik — CS Student & Developer</title>
+  <title>Umar Malik — Computer Science</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%232563EB'/%3E%3Ccircle cx='21' cy='11' r='3' fill='%23BFDBFE'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-  <script src="app.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/data.js" defer></script>
+  <script src="js/branches.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
 <body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#top" class="brand">UMAR MALIK</a>
+  <canvas id="branch-canvas" aria-hidden="true"></canvas>
+  <div id="scroll-progress" aria-hidden="true"></div>
 
-      <nav class="nav-links" aria-label="Main navigation">
+  <header class="site-header" id="site-header">
+    <div class="nav-shell">
+      <div class="glass-bar header-inner">
+        <a href="#top" class="brand">Umar Malik</a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#projects">Projects</a>
+          <a href="#loadout">Loadout</a>
+          <a href="#experience">Experience</a>
+          <a href="#about">Off the clock</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button id="theme-toggle" class="glass-btn" type="button" aria-label="Toggle color theme">
+            <svg id="theme-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span id="theme-text">Dark</span>
+          </button>
+
+          <button id="menu-toggle" class="glass-btn menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-drawer" class="mobile-drawer glass-card" aria-label="Mobile navigation">
         <a href="#projects">Projects</a>
         <a href="#loadout">Loadout</a>
         <a href="#experience">Experience</a>
+        <a href="#about">Off the clock</a>
         <a href="#contact">Contact</a>
       </nav>
-
-      <div class="nav-actions">
-        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">
-          <span class="dot"></span>
-          <span id="theme-label">DARK</span>
-        </button>
-        <button id="menu-toggle" class="menu-btn" type="button" aria-label="Toggle menu">Menu</button>
-      </div>
-    </div>
-
-    <div id="mobile-nav" class="mobile-nav hidden">
-      <a href="#projects">Projects</a>
-      <a href="#loadout">Loadout</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
     </div>
   </header>
 
   <main id="top" class="container">
-    <section class="hero frame">
-      <span class="tick tl"></span>
-      <span class="tick tr"></span>
-      <span class="tick bl"></span>
-      <span class="tick br"></span>
-
-      <div class="hero-body">
-        <p class="eyebrow">TORONTO METROPOLITAN UNIVERSITY // B.SC. COMPUTER SCIENCE</p>
-        <h1>Building full-stack web apps, data pipelines, and exploring security.</h1>
-        <p class="hero-sub">
-          I'm Umar, a second-year CS student based in the GTA. Right now I'm focused on shipping
-          practical software projects, building web tools for student engineering teams, and
-          learning how systems work under the hood.
-        </p>
-
-        <div class="hero-cta">
-          <a href="#projects" class="btn-frame">
-            <span class="btn-fill">View Projects</span>
-          </a>
-          <a href="#contact" class="btn-ghost">Get in Touch</a>
-        </div>
+    <section class="hero">
+      <div class="availability glass-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Open to co-op &amp; internships starting Summer 2027</span>
       </div>
 
-      <div class="meta-strip">
-        <div class="meta-cell">
-          <span class="meta-label">Location</span>
-          <span class="meta-value">Toronto / GTA, ON</span>
-        </div>
-        <div class="meta-cell">
-          <span class="meta-label">Education</span>
-          <span class="meta-value">TMU — 2nd Year CS</span>
-        </div>
-        <div class="meta-cell">
-          <span class="meta-label">Focus</span>
-          <span class="meta-value">Full-Stack / Data / Cyber</span>
-        </div>
-        <div class="meta-cell">
-          <span class="meta-label">Status</span>
-          <span class="meta-value status-active">Open to Co-op &amp; Internships</span>
-        </div>
+      <h1>CS student building across the stack to figure out what sticks.</h1>
+
+      <p class="hero-copy">
+        I'm Umar, a second-year Computer Science student at TMU. Right now I'm dipping my hands into full-stack apps, backend data systems, robotics, and low-level C, looking for a co-op or internship where I can apply what I'm learning and find the lane I want to go deep in.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">See my projects</a>
+        <a href="#contact" class="text-link">Get in touch</a>
       </div>
     </section>
 
     <section id="projects" class="section">
       <div class="section-head">
-        <span class="section-num">01</span>
         <h2>Projects</h2>
-        <span class="section-hint">Select a build to inspect</span>
+        <span class="section-note">Select any build to inspect details and system architecture</span>
       </div>
 
-      <div class="project-layout frame">
-        <div id="project-list" class="project-list" role="tablist" aria-label="Projects"></div>
-        <div id="project-detail" class="project-detail"></div>
-      </div>
+      <div id="project-list" class="project-list"></div>
     </section>
 
     <section id="loadout" class="section">
       <div class="section-head">
-        <span class="section-num">02</span>
         <h2>Loadout</h2>
-        <span class="section-hint">Click or press A / Q / E / C / X</span>
+        <span class="section-note">Tools and tech I actually build with</span>
       </div>
 
-      <div class="filter-bar" role="group" aria-label="Filter skills">
-        <button class="filter-btn active" data-filter="all" type="button">
-          <kbd>A</kbd> All
-        </button>
-        <button class="filter-btn" data-filter="lang" type="button">
-          <kbd>Q</kbd> Languages
-        </button>
-        <button class="filter-btn" data-filter="framework" type="button">
-          <kbd>E</kbd> Frameworks
-        </button>
-        <button class="filter-btn" data-filter="data" type="button">
-          <kbd>C</kbd> Data &amp; Cloud
-        </button>
-        <button class="filter-btn" data-filter="security" type="button">
-          <kbd>X</kbd> Security &amp; Tools
-        </button>
+      <div class="segmented-glass" role="tablist" aria-label="Skill categories">
+        <button class="seg-tab active" data-filter="lang" type="button" role="tab" aria-selected="true">Languages</button>
+        <button class="seg-tab" data-filter="framework" type="button" role="tab" aria-selected="false">Frameworks</button>
+        <button class="seg-tab" data-filter="data" type="button" role="tab" aria-selected="false">Data &amp; Cloud</button>
+        <button class="seg-tab" data-filter="security" type="button" role="tab" aria-selected="false">Systems &amp; Tools</button>
       </div>
 
-      <div id="skill-grid" class="skill-grid"></div>
+      <div id="skill-matrix" class="skill-matrix glass-card"></div>
     </section>
 
     <section id="experience" class="section">
       <div class="section-head">
-        <span class="section-num">03</span>
-        <h2>Experience &amp; Education</h2>
+        <h2>Experience and education</h2>
+        <span class="section-note">Engineering teams, work, and coursework</span>
       </div>
 
       <div class="ledger-grid">
-        <div class="ledger-col frame">
-          <h3 class="col-title">Experience &amp; Clubs</h3>
-
-          <article class="entry">
-            <div class="entry-top">
-              <h4>TMU Velocity</h4>
-              <span class="entry-date">Present</span>
-            </div>
-            <p class="entry-role">Web Developer</p>
-            <p class="entry-desc">
-              Building and maintaining the web platform for TMU's autonomous vehicle team,
-              collaborating with operations and media members to showcase RoboRacer engineering builds and sponsors.
-            </p>
-          </article>
-
-          <article class="entry">
-            <div class="entry-top">
-              <h4>THRC (TMU Humanoid Robotics Club)</h4>
-              <span class="entry-date">Present</span>
-            </div>
-            <p class="entry-role">Software Member</p>
-            <p class="entry-desc">
-              Contributing to software development and tooling for the university's humanoid robotics projects.
-            </p>
-          </article>
-
-          <article class="entry">
-            <div class="entry-top">
-              <h4>FIRST Robotics — Team 6070</h4>
-              <span class="entry-date">Past</span>
-            </div>
-            <p class="entry-role">Programming Member</p>
-            <p class="entry-desc">
-              Worked on robot control code and autonomous routines in a fast-paced competition build season.
-            </p>
-          </article>
-
-          <article class="entry">
-            <div class="entry-top">
-              <h4>KFC</h4>
-              <span class="entry-date">Part-Time</span>
-            </div>
-            <p class="entry-role">Team Member</p>
-            <p class="entry-desc">
-              Handled high-volume customer orders and team coordination during peak shifts while balancing full-time CS coursework.
-            </p>
-          </article>
+        <div>
+          <div class="col-heading">Experience and clubs</div>
+          <div id="experience-list"></div>
         </div>
 
-        <div class="ledger-col frame">
-          <h3 class="col-title">Education</h3>
+        <div>
+          <div class="col-heading">Education</div>
+          <div id="education-list"></div>
 
-          <article class="entry">
-            <div class="entry-top">
-              <h4>Toronto Metropolitan University</h4>
-              <span class="entry-date">2024 — 2028</span>
-            </div>
-            <p class="entry-role">B.Sc. in Computer Science (Co-op)</p>
+          <div class="exploring-card glass-card">
+            <h4>What I'm looking for</h4>
             <p class="entry-desc">
-              Second-year undergraduate focusing on software engineering fundamentals, systems programming,
-              and data structures.
-            </p>
-            <div class="tag-row">
-              <span class="tag">Data Structures</span>
-              <span class="tag">Algorithms</span>
-              <span class="tag">C &amp; Unix/Linux</span>
-              <span class="tag">Computer Organization</span>
-            </div>
-          </article>
-
-          <div class="focus-box">
-            <p class="focus-label">Currently Exploring</p>
-            <p class="entry-desc">
-              Looking for general SWE co-op and internship roles where I can ship real features,
-              while digging deeper into backend systems, cloud storage, and cybersecurity on the side.
+              A co-op or internship starting Summer 2027 where I can ship real production code, learn from strong engineers, and get real exposure across full-stack, backend systems, or security to see what clicks long-term.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="section">
-      <div class="contact-card frame">
-        <span class="tick tl"></span>
-        <span class="tick tr"></span>
-        <span class="tick bl"></span>
-        <span class="tick br"></span>
+    <section id="about" class="section">
+      <div class="section-head">
+        <h2>Off the clock</h2>
+        <span class="section-note">When I'm not fighting a compiler or Prisma migration</span>
+      </div>
 
+      <div class="about-grid">
+        <div class="about-prose">
+          <p>
+            I'm not going to pretend I code 16 hours a day with lo-fi beats playing in the dark. Most of my best ideas happen when I'm actually offline, half-asleep on a commute, or going down some completely unrelated rabbit hole.
+          </p>
+          <p>
+            Lately I've been getting really into how AI agents and custom workflow tools can take the boring parts out of building software, while still making sure I understand the fundamentals underneath.
+          </p>
+        </div>
+
+        <div class="hobby-list glass-card">
+          <div class="hobby-row">
+            <span class="hobby-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/>
+                <line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/>
+                <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
+              </svg>
+            </span>
+            <div>
+              <h3>VALORANT &amp; gaming</h3>
+              <p>Queueing way too much VALORANT, overthinking utility lineups, and definitely never saying "one last game" at 1 AM.</p>
+            </div>
+          </div>
+
+          <div class="hobby-row">
+            <span class="hobby-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Commute reading</h3>
+              <p>Always have a book open on the train to campus. Easily the best way to turn a long commute into actual offline time.</p>
+            </div>
+          </div>
+
+          <div class="hobby-row">
+            <span class="hobby-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Anime &amp; geopolitics</h3>
+              <p>Equal odds I'm catching up on a seasonal anime or reading world news and geopolitics threads until I somehow end up building a data project out of it.</p>
+            </div>
+          </div>
+
+          <div class="hobby-row">
+            <span class="hobby-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+              </svg>
+            </span>
+            <div>
+              <h3>AI agents &amp; workflow tools</h3>
+              <p>Big on tinkering with AI agents, skills, and developer tooling that actually speed up real work rather than just adding noise.</p>
+            </div>
+          </div>
+
+          <div class="hobby-row">
+            <span class="hobby-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+            </span>
+            <div>
+              <h3>Sleep (non-negotiable)</h3>
+              <p>Unironically top-tier hobby. A solid 8 hours solves more bugs than staring at a stack trace at 3 AM ever will.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="contact-card glass-card">
         <div>
-          <p class="eyebrow">04 // CONTACT</p>
-          <h2>Let's connect.</h2>
-          <p class="hero-sub">
-            Open to co-op opportunities, internships, or chatting about projects.
+          <h2>Let's talk.</h2>
+          <p>
+            Hiring for Summer 2027 co-op/internships, building something interesting, or just want to trade book or anime recs? Drop a message.
           </p>
         </div>
 
         <div class="contact-actions">
-          <!-- Update email below if needed -->
-          <button id="copy-email" class="btn-frame" data-email="malik0umar168@gmail.com" type="button">
-            <span class="btn-fill">Copy Email</span>
+          <button id="copy-email" class="btn-primary" data-email="malik0umar168@gmail.com" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span id="copy-label">Copy email</span>
           </button>
-          <a href="https://github.com/umarmal1k" target="_blank" rel="noopener noreferrer" class="btn-ghost">
-            GitHub
-          </a>
-          <a href="https://linkedin.com/in/umarmalik" target="_blank" rel="noopener noreferrer" class="btn-ghost">
-            LinkedIn
-          </a>
+          <a href="https://github.com/umarmal1k" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>
+          <a href="https://www.linkedin.com/in/umar-mal1k/" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer container">
-    <span>© 2026 Umar Malik</span>
-    <span>Built with HTML, CSS &amp; JS</span>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="tabular">© 2026 Umar Malik</span>
+      <span class="tabular">Toronto · <span id="toronto-time">--:--</span></span>
+    </div>
   </footer>
 
-  <div id="arch-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-box frame">
+  <!-- Architecture Modal -->
+  <div id="arch-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-panel glass-modal">
       <div class="modal-head">
         <div>
-          <p id="modal-kicker" class="eyebrow"></p>
           <h3 id="modal-title"></h3>
+          <p class="modal-sub">Hover or click any block to inspect how the components connect.</p>
         </div>
-        <button id="modal-close" class="close-btn" type="button" aria-label="Close modal">ESC ✕</button>
+        <button id="modal-close" class="glass-btn" type="button" aria-label="Close modal">Close</button>
       </div>
       <div id="modal-diagram" class="modal-diagram"></div>
-      <p id="modal-note" class="modal-note"></p>
+      <div id="arch-inspector" class="arch-inspector"></div>
     </div>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite">Copied to clipboard</div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
