@@ -1,6 +1,6 @@
 # Umar Malik — Portfolio
 
-Static personal portfolio built with HTML, CSS, and vanilla JavaScript.
+A simple portfolio built with HTML, CSS, and JavaScript.
 
 ## Structure
 
@@ -16,10 +16,4 @@ Static personal portfolio built with HTML, CSS, and vanilla JavaScript.
     └── logos/
 ```
 
-## Local dev
-
-Open `index.html` directly or run:
-
-```bash
-python3 -m http.server 8000
-```
+Link: https://umarmal1k.vercel.app/
