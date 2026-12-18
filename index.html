@@ -26,7 +26,7 @@
           <a href="#projects">Projects</a>
           <a href="#loadout">Loadout</a>
           <a href="#experience">Experience</a>
-          <a href="#about">Off the clock</a>
+          <a href="#about">More about me</a>
           <a href="#contact">Contact</a>
         </nav>
 
@@ -48,7 +48,7 @@
         <a href="#projects">Projects</a>
         <a href="#loadout">Loadout</a>
         <a href="#experience">Experience</a>
-        <a href="#about">Off the clock</a>
+        <a href="#about">More about me</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -56,7 +56,7 @@
 
   <main id="top" class="container">
     <section class="hero">
-      <div class="glass-card hero-card">
+      <div class="glass-card hero-card reveal">
         <div class="availability glass-pill">
           <span class="status-dot" aria-hidden="true"></span>
           <span>Open to co-op &amp; internships starting Summer 2027</span>
@@ -76,49 +76,49 @@
     </section>
 
     <section id="projects" class="section">
-      <div class="section-head">
+      <div class="section-head reveal">
         <h2>Projects</h2>
         <span class="section-note">Select any build to inspect details and system architecture</span>
       </div>
 
-      <div id="project-list" class="project-list"></div>
+      <div id="project-list" class="project-list reveal"></div>
     </section>
 
     <section id="loadout" class="section">
-      <div class="section-head">
+      <div class="section-head reveal">
         <h2>Loadout</h2>
         <span class="section-note">Tools and tech I actually build with</span>
       </div>
 
-      <div class="segmented-glass" role="tablist" aria-label="Skill categories">
+      <div class="segmented-glass reveal" role="tablist" aria-label="Skill categories">
         <button class="seg-tab active" data-filter="lang" type="button" role="tab" aria-selected="true">Languages</button>
         <button class="seg-tab" data-filter="framework" type="button" role="tab" aria-selected="false">Frameworks</button>
         <button class="seg-tab" data-filter="data" type="button" role="tab" aria-selected="false">Data &amp; Cloud</button>
         <button class="seg-tab" data-filter="security" type="button" role="tab" aria-selected="false">Systems &amp; Tools</button>
       </div>
 
-      <div id="skill-matrix" class="skill-matrix glass-card"></div>
+      <div id="skill-matrix" class="skill-matrix glass-card reveal"></div>
     </section>
 
     <section id="experience" class="section">
-      <div class="section-head">
-        <h2>Experience and education</h2>
+      <div class="section-head reveal">
+        <h2>Experience &amp; Education</h2>
         <span class="section-note">Engineering teams, work, and coursework</span>
       </div>
 
       <div class="ledger-grid">
-        <div class="glass-card ledger-card">
-          <div class="col-heading">Experience and clubs</div>
+        <div class="glass-card ledger-card reveal">
+          <div class="col-heading">Experience &amp; Clubs</div>
           <div id="experience-list"></div>
         </div>
 
         <div class="ledger-stack">
-          <div class="glass-card ledger-card">
+          <div class="glass-card ledger-card reveal">
             <div class="col-heading">Education</div>
             <div id="education-list"></div>
           </div>
 
-          <div class="glass-card exploring-card">
+          <div class="glass-card exploring-card reveal">
             <h4>What I'm looking for</h4>
             <p class="entry-desc">
               A co-op or internship starting Summer 2027 where I can ship real production code, learn from strong engineers, and get exposure across full-stack, backend systems, or security to see what clicks long-term.
@@ -129,11 +129,11 @@
     </section>
 
     <section id="about" class="section">
-      <div class="section-head">
-        <h2>Off the clock</h2>
+      <div class="section-head reveal">
+        <h2>More about me</h2>
       </div>
 
-      <div class="glass-card about-card">
+      <div class="glass-card about-card reveal">
         <p>
           In my spare time I enjoy playing VALORANT and other games with friends, reading webnovels on commutes, and delving into geopolitics.
         </p>
@@ -141,7 +141,7 @@
     </section>
 
     <section id="contact" class="section">
-      <div class="contact-card glass-card">
+      <div class="contact-card glass-card reveal">
         <div>
           <h2>Let's talk.</h2>
           <p>
@@ -187,6 +187,5 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div class="cursor-dot" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"></div>
 </body>
 </html>

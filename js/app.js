@@ -300,49 +300,63 @@
   updateTorontoTime();
   setInterval(updateTorontoTime, 30000);
 
-  // Custom glass cursor on desktop
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  // Slide-in reveal on scroll & nav jump
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealEls = Array.from(document.querySelectorAll(".reveal"));
+
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+
+    revealEls.forEach((el) => observer.observe(el));
+
+    // Re-trigger a gentle slide-in when clicking top-bar nav links
+    document.querySelectorAll(".nav-links a, .mobile-drawer a").forEach((link) => {
+      link.addEventListener("click", () => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (!target) return;
+        const targets = target.querySelectorAll(".reveal");
+        targets.forEach((el, idx) => {
+          el.classList.remove("is-visible");
+          setTimeout(() => el.classList.add("is-visible"), 140 + idx * 65);
+        });
+      });
+    });
+  }
+
+  // Minimal dot cursor on desktop
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   if (finePointer && !reducedMotion) {
     const dot = document.querySelector(".cursor-dot");
-    const ring = document.querySelector(".cursor-ring");
     document.body.classList.add("custom-cursor");
 
-    let mx = -100, my = -100;
-    let rx = -100, ry = -100;
     let visible = false;
 
     window.addEventListener("pointermove", (e) => {
-      mx = e.clientX;
-      my = e.clientY;
       if (!visible) {
-        rx = mx;
-        ry = my;
         visible = true;
         dot.classList.add("cursor-visible");
-        ring.classList.add("cursor-visible");
       }
-      dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+      dot.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
     }, { passive: true });
 
     document.addEventListener("pointerleave", () => {
       visible = false;
       dot.classList.remove("cursor-visible");
-      ring.classList.remove("cursor-visible");
     });
 
     document.addEventListener("pointerover", (e) => {
-      ring.classList.toggle("is-hover", Boolean(e.target.closest("a, button, .arch-node")));
+      dot.classList.toggle("is-hover", Boolean(e.target.closest("a, button, .arch-node")));
     });
-
-    function animateRing() {
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
-      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-      requestAnimationFrame(animateRing);
-    }
-    requestAnimationFrame(animateRing);
   }
 
   renderProjects();

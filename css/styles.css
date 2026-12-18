@@ -653,7 +653,7 @@ main,
 .ledger-grid {
   display: grid;
   grid-template-columns: 1.22fr 1fr;
-  gap: 20px;
+  gap: 28px;
   align-items: start;
 }
 
@@ -956,7 +956,20 @@ main,
   transform: translateY(0);
 }
 
-/* Custom glass pointer (desktop mouse only) */
+/* Slide-in reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 520ms var(--ease), transform 560ms var(--ease);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Minimal dot pointer (desktop mouse only) */
 @media (hover: hover) and (pointer: fine) {
   body.custom-cursor,
   body.custom-cursor a,
@@ -965,59 +978,35 @@ main,
     cursor: none;
   }
 
-  .cursor-dot,
-  .cursor-ring {
+  .cursor-dot {
     position: fixed;
     top: 0;
     left: 0;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 50%;
+    background: var(--accent);
     pointer-events: none;
     z-index: 100;
     opacity: 0;
     will-change: transform;
+    transition: opacity 140ms var(--ease), width 150ms var(--ease), height 150ms var(--ease), margin 150ms var(--ease);
   }
 
-  .cursor-dot {
-    width: 6px;
-    height: 6px;
-    margin: -3px 0 0 -3px;
-    border-radius: 50%;
-    background: var(--accent);
-    transition: opacity 150ms var(--ease);
+  .cursor-dot.is-hover {
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
   }
 
-  .cursor-ring {
-    width: 28px;
-    height: 28px;
-    margin: -14px 0 0 -14px;
-    border-radius: 50%;
-    border: 1.25px solid var(--glass-border);
-    background: var(--glass-bg);
-    backdrop-filter: blur(6px) saturate(160%);
-    -webkit-backdrop-filter: blur(6px) saturate(160%);
-    box-shadow: 0 0 0 1px var(--glass-outer-ring);
-    transition:
-      opacity 150ms var(--ease),
-      width 180ms var(--ease),
-      height 180ms var(--ease),
-      margin 180ms var(--ease),
-      border-color 180ms var(--ease);
-  }
-
-  .cursor-ring.is-hover {
-    width: 40px;
-    height: 40px;
-    margin: -20px 0 0 -20px;
-    border-color: var(--accent);
-  }
-
-  .cursor-visible {
+  .cursor-dot.cursor-visible {
     opacity: 1;
   }
 }
 
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .cursor-dot,
-  .cursor-ring {
+  .cursor-dot {
     display: none;
   }
 }
@@ -1064,6 +1053,10 @@ main,
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
