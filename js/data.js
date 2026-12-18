@@ -274,12 +274,12 @@ window.PORTFOLIO_DATA = {
     {
       org: "Toronto Metropolitan University",
       role: "B.Sc. in Computer Science (Co-op)",
-      date: "2024 - 2028",
+      date: "2025 - 2029",
       logo: "assets/logos/tmu.png",
       fallback: "TMU",
       darkTile: false,
       desc: "Second-year undergraduate focusing on software engineering fundamentals, systems programming, and how things work under the hood.",
-      courses: "Data Structures, Algorithms, C and Unix/Linux, Computer Organization"
+      courses: "Data Structures, C and Unix/Linux, Computer Organization"
     }
   ]
 };
