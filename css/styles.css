@@ -1,6 +1,3 @@
-/* ============================================================
-   Design Tokens & Apple Liquid Glass System
-   ============================================================ */
 :root {
   --bg: #F6F6F3;
   --surface-solid: #FFFFFF;
@@ -12,13 +9,12 @@
   --accent: #2563EB;
   --accent-soft: rgba(37, 99, 235, 0.10);
 
-  /* Apple Liquid Glass Tokens (Light) */
-  --glass-bg: rgba(255, 255, 255, 0.58);
-  --glass-bg-strong: rgba(255, 255, 255, 0.76);
-  --glass-border: rgba(255, 255, 255, 0.80);
-  --glass-outer-ring: rgba(20, 20, 19, 0.08);
-  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(20, 20, 19, 0.04);
-  --glass-shadow: 0 10px 30px -12px rgba(20, 20, 19, 0.10), 0 2px 6px rgba(20, 20, 19, 0.04);
+  --glass-bg: rgba(255, 255, 255, 0.68);
+  --glass-bg-strong: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.90);
+  --glass-outer-ring: rgba(20, 20, 19, 0.09);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(20, 20, 19, 0.05);
+  --glass-shadow: 0 12px 34px -12px rgba(20, 20, 19, 0.12), 0 2px 6px rgba(20, 20, 19, 0.05);
 
   --font-serif: "Newsreader", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -36,13 +32,12 @@
   --accent: #60A5FA;
   --accent-soft: rgba(96, 165, 250, 0.14);
 
-  /* Apple Liquid Glass Tokens (Dark) */
-  --glass-bg: rgba(24, 26, 34, 0.56);
-  --glass-bg-strong: rgba(28, 30, 40, 0.78);
-  --glass-border: rgba(255, 255, 255, 0.14);
-  --glass-outer-ring: rgba(0, 0, 0, 0.45);
-  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
-  --glass-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.30);
+  --glass-bg: rgba(22, 24, 33, 0.70);
+  --glass-bg-strong: rgba(29, 32, 44, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-outer-ring: rgba(0, 0, 0, 0.52);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.20), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+  --glass-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.34);
 }
 
 *, *::before, *::after {
@@ -92,9 +87,7 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
-/* ============================================================
-   Canvas & Glass Surfaces
-   ============================================================ */
+/* Background canvas & layout */
 #branch-canvas {
   position: fixed;
   inset: 0;
@@ -129,8 +122,10 @@ main,
   padding: 0 24px;
 }
 
-/* Reusable Apple Liquid Glass Primitives */
-.glass-bar {
+/* Liquid glass surfaces */
+.glass-bar,
+.glass-card,
+.project-row {
   background: var(--glass-bg);
   backdrop-filter: blur(22px) saturate(185%);
   -webkit-backdrop-filter: blur(22px) saturate(185%);
@@ -139,18 +134,13 @@ main,
 }
 
 .glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(18px) saturate(170%);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-  border: 1px solid var(--glass-border);
-  border-radius: 18px;
-  box-shadow: var(--glass-specular), var(--glass-shadow), 0 0 0 1px var(--glass-outer-ring);
+  border-radius: 22px;
 }
 
 .glass-pill {
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px) saturate(170%);
-  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(16px) saturate(175%);
+  -webkit-backdrop-filter: blur(16px) saturate(175%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-specular), 0 2px 10px rgba(0, 0, 0, 0.04), 0 0 0 1px var(--glass-outer-ring);
 }
@@ -182,13 +172,11 @@ main,
   backdrop-filter: blur(28px) saturate(190%);
   -webkit-backdrop-filter: blur(28px) saturate(190%);
   border: 1px solid var(--glass-border);
-  border-radius: 22px;
+  border-radius: 24px;
   box-shadow: var(--glass-specular), 0 28px 68px rgba(0, 0, 0, 0.28), 0 0 0 1px var(--glass-outer-ring);
 }
 
-/* ============================================================
-   Floating Apple Glass Navigation Bar
-   ============================================================ */
+/* Header */
 .site-header {
   position: sticky;
   top: 14px;
@@ -283,11 +271,13 @@ main,
   border-bottom: none;
 }
 
-/* ============================================================
-   Hero
-   ============================================================ */
+/* Hero */
 .hero {
-  padding: 96px 0 76px;
+  padding: 46px 0 56px;
+}
+
+.hero-card {
+  padding: 42px 40px;
 }
 
 .availability {
@@ -299,7 +289,7 @@ main,
   font-size: 0.84rem;
   font-weight: 500;
   color: var(--muted);
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 .status-dot {
@@ -312,19 +302,19 @@ main,
 
 .hero h1 {
   font-family: var(--font-serif);
-  font-size: clamp(2.65rem, 5.8vw, 4.1rem);
+  font-size: clamp(2.5rem, 5.4vw, 3.85rem);
   font-weight: 400;
-  line-height: 1.06;
+  line-height: 1.07;
   letter-spacing: -0.03em;
   max-width: 17ch;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .hero-copy {
-  font-size: 1.04rem;
+  font-size: 1.02rem;
   color: var(--muted);
   max-width: 56ch;
-  margin-bottom: 34px;
+  margin-bottom: 30px;
 }
 
 .hero-actions {
@@ -370,11 +360,9 @@ main,
   border-color: var(--accent);
 }
 
-/* ============================================================
-   Sections
-   ============================================================ */
+/* Sections */
 .section {
-  padding: 68px 0;
+  padding: 58px 0;
   border-top: 1px solid var(--border);
 }
 
@@ -384,7 +372,7 @@ main,
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 30px;
+  margin-bottom: 24px;
 }
 
 .section-head h2 {
@@ -400,22 +388,15 @@ main,
   color: var(--faint);
 }
 
-/* ============================================================
-   Projects (Strict Anti-Overlap Accordion)
-   ============================================================ */
+/* Projects */
 .project-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .project-row {
-  border-radius: 18px;
-  background: var(--glass-bg);
-  backdrop-filter: blur(18px) saturate(170%);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-specular), var(--glass-shadow), 0 0 0 1px var(--glass-outer-ring);
+  border-radius: 22px;
   transition: transform 180ms var(--ease), background-color 180ms var(--ease);
 }
 
@@ -425,7 +406,7 @@ main,
 
 .project-trigger {
   width: 100%;
-  padding: 20px 22px;
+  padding: 20px 24px;
   display: grid;
   grid-template-columns: 44px 1fr auto;
   align-items: center;
@@ -509,7 +490,7 @@ main,
 }
 
 .project-body {
-  padding: 0 24px 24px 82px;
+  padding: 0 24px 24px 84px;
 }
 
 .project-summary {
@@ -575,9 +556,7 @@ main,
   gap: 18px;
 }
 
-/* ============================================================
-   Loadout (Apple Segmented Glass Control — No "All", No Keys)
-   ============================================================ */
+/* Loadout */
 .segmented-glass {
   display: inline-flex;
   flex-wrap: wrap;
@@ -585,11 +564,11 @@ main,
   padding: 5px;
   border-radius: 999px;
   background: var(--glass-bg);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-specular), var(--glass-shadow), 0 0 0 1px var(--glass-outer-ring);
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .seg-tab {
@@ -670,34 +649,44 @@ main,
   margin-top: 1px;
 }
 
-/* ============================================================
-   Experience & Education
-   ============================================================ */
+/* Experience & education */
 .ledger-grid {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 44px;
+  grid-template-columns: 1.22fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.ledger-card {
+  padding: 24px 26px;
+}
+
+.ledger-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .col-heading {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--text);
   padding-bottom: 12px;
   border-bottom: 1px solid var(--border-strong);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .entry {
   display: grid;
   grid-template-columns: 48px 1fr;
   gap: 16px;
-  padding: 20px 0;
+  padding: 18px 0;
   border-bottom: 1px solid var(--border);
   align-items: start;
 }
 
 .entry:last-child {
+  padding-bottom: 4px;
   border-bottom: none;
 }
 
@@ -739,10 +728,6 @@ main,
   color: #141413;
 }
 
-.org-logo.dark-tile .logo-fallback {
-  color: #F2F3F5;
-}
-
 .entry-top {
   display: flex;
   justify-content: space-between;
@@ -781,8 +766,7 @@ main,
 }
 
 .exploring-card {
-  margin-top: 22px;
-  padding: 20px 22px;
+  padding: 22px 26px;
 }
 
 .exploring-card h4 {
@@ -791,61 +775,14 @@ main,
   margin-bottom: 6px;
 }
 
-/* ============================================================
-   Off the Clock / About
-   ============================================================ */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 36px;
-  align-items: start;
-}
-
-.about-prose {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+/* Off the clock */
+.about-card {
+  padding: 26px 30px;
   color: var(--muted);
   font-size: 0.98rem;
-  max-width: 48ch;
 }
 
-.hobby-list {
-  padding: 6px 22px;
-}
-
-.hobby-row {
-  display: grid;
-  grid-template-columns: 28px 1fr;
-  gap: 14px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--border);
-  align-items: start;
-}
-
-.hobby-row:last-child {
-  border-bottom: none;
-}
-
-.hobby-icon {
-  color: var(--accent);
-  margin-top: 2px;
-}
-
-.hobby-row h3 {
-  font-size: 0.94rem;
-  font-weight: 600;
-  margin-bottom: 2px;
-}
-
-.hobby-row p {
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-
-/* ============================================================
-   Contact & Footer
-   ============================================================ */
+/* Contact & footer */
 .contact-card {
   padding: 32px 34px;
   display: flex;
@@ -891,9 +828,7 @@ main,
   gap: 14px;
 }
 
-/* ============================================================
-   Interactive Architecture Modal
-   ============================================================ */
+/* Architecture modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1021,11 +956,76 @@ main,
   transform: translateY(0);
 }
 
+/* Custom glass pointer (desktop mouse only) */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor,
+  body.custom-cursor a,
+  body.custom-cursor button,
+  body.custom-cursor .arch-node {
+    cursor: none;
+  }
+
+  .cursor-dot,
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0;
+    will-change: transform;
+  }
+
+  .cursor-dot {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: var(--accent);
+    transition: opacity 150ms var(--ease);
+  }
+
+  .cursor-ring {
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+    border-radius: 50%;
+    border: 1.25px solid var(--glass-border);
+    background: var(--glass-bg);
+    backdrop-filter: blur(6px) saturate(160%);
+    -webkit-backdrop-filter: blur(6px) saturate(160%);
+    box-shadow: 0 0 0 1px var(--glass-outer-ring);
+    transition:
+      opacity 150ms var(--ease),
+      width 180ms var(--ease),
+      height 180ms var(--ease),
+      margin 180ms var(--ease),
+      border-color 180ms var(--ease);
+  }
+
+  .cursor-ring.is-hover {
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+    border-color: var(--accent);
+  }
+
+  .cursor-visible {
+    opacity: 1;
+  }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
+
 @media (max-width: 780px) {
-  .ledger-grid,
-  .about-grid {
+  .ledger-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 20px;
   }
 
   .project-body {
@@ -1043,15 +1043,21 @@ main,
   }
 
   .hero {
-    padding: 64px 0 48px;
+    padding: 28px 0 40px;
+  }
+
+  .hero-card {
+    padding: 28px 24px;
   }
 
   .project-right span {
     display: none;
   }
 
-  .contact-card {
-    padding: 24px 22px;
+  .contact-card,
+  .ledger-card,
+  .about-card {
+    padding: 22px 20px;
   }
 }
 
